@@ -50,10 +50,37 @@
 @media(max-width:760px){.route-stops{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.day-route{padding:14px}}
 @media(max-width:360px){.route-stops{grid-template-columns:minmax(0,1fr)}.route-stop{min-height:64px;padding:10px 12px}.route-stop b{font-size:12px}}
 
+
+/* Japanese travel phrases */
+.jp-intro{max-width:620px;color:var(--muted);font-size:13px}
+.jp-tools{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;margin:24px 0 16px;align-items:center}
+.jp-search{width:100%;border:1px solid var(--line);background:var(--card);padding:13px 15px;border-radius:5px;color:var(--ink);font:inherit;font-size:13px;outline:none}
+.jp-search:focus{border-color:var(--moss);box-shadow:0 0 0 3px #82947d22}
+.jp-count{font-size:11px;color:var(--muted);white-space:nowrap}
+.jp-filters{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 20px}
+.jp-filter{border:1px solid #d8d7cc;background:transparent;border-radius:30px;padding:8px 13px;font:inherit;font-size:11px;color:#536158;cursor:pointer}
+.jp-filter.active,.jp-filter:hover{background:var(--forest);border-color:var(--forest);color:white}
+.jp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.jp-card{background:var(--card);border:1px solid var(--line);padding:17px 18px;border-radius:4px;min-width:0}
+.jp-card[hidden]{display:none}
+.jp-card-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:9px}
+.jp-cat{font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:#92794f;font-weight:700}
+.jp-num{font-size:10px;color:#a5a69b}
+.jp-jp{font-family:"Noto Sans JP","Noto Sans",sans-serif;font-size:22px;line-height:1.45;font-weight:600;overflow-wrap:anywhere;margin:0 0 5px;color:var(--forest)}
+.jp-romaji{font-size:11px;color:#7b837b;margin-bottom:8px;overflow-wrap:anywhere}
+.jp-thai{font-size:13px;color:var(--ink);line-height:1.55}
+.jp-card-bottom{display:flex;justify-content:flex-end;margin-top:12px}
+.jp-copy{border:1px solid #d8d7cc;background:transparent;color:var(--forest);border-radius:3px;padding:6px 10px;font:inherit;font-size:10px;cursor:pointer}
+.jp-copy:hover{background:#f1f0e8}
+.jp-empty{display:none;background:var(--card);border:1px dashed var(--line);padding:24px;text-align:center;color:var(--muted);font-size:13px}
+.jp-empty.show{display:block}
+.jp-note{font-size:10px;color:var(--muted);margin-top:15px}
+@media(max-width:700px){.jp-tools{grid-template-columns:1fr;gap:7px}.jp-count{white-space:normal}.jp-grid{grid-template-columns:1fr}.jp-card{padding:15px}.jp-jp{font-size:21px}}
+
 </style>
 </head>
 <body>
-<header class="nav"><div class="wrap navin"><div class="brand">KYUSHU / FIELD NOTES</div><nav class="navlinks"><a href="#itinerary">Itinerary</a><a href="#stays">Hotels</a><a href="#tastes">Food</a><a href="#guide">Travel notes</a></nav></div></header>
+<header class="nav"><div class="wrap navin"><div class="brand">KYUSHU / FIELD NOTES</div><nav class="navlinks"><a href="#itinerary">Itinerary</a><a href="#stays">Hotels</a><a href="#tastes">Food</a><a href="#japanese">Japanese phrases</a><a href="#guide">Travel notes</a></nav></div></header>
 <section class="hero">
  <div class="wrap hero-content">
   <div class="eyebrow">A winter journey through southern Japan</div>
@@ -86,6 +113,25 @@
  <div class="controls" id="filters"></div>
  <div id="days"></div>
 </div></section>
+
+<section class="section" id="japanese" style="background:#f5f3ed">
+ <div class="wrap">
+  <div class="section-head">
+   <div><div class="kicker">Speak a little, travel a lot</div><h2>Japanese travel phrases</h2></div>
+   <p class="lead">ประโยคภาษาญี่ปุ่น 60 ประโยคที่ใช้ได้จริงตลอดทริป พร้อมคำอ่าน Romaji และความหมายภาษาไทย ค้นหาหรือเลือกหมวดหมู่ได้</p>
+  </div>
+  <p class="jp-intro">ไม่จำเป็นต้องพูดให้สมบูรณ์แบบ แค่เริ่มด้วย “Sumimasen” (ขอโทษนะครับ/ขอรบกวน) แล้วตามด้วยประโยคสั้น ๆ ก็ช่วยให้สื่อสารได้ง่ายขึ้น</p>
+  <div class="jp-tools">
+   <input class="jp-search" id="jpSearch" type="search" placeholder="ค้นหาคำ เช่น ห้องน้ำ, ราคา, เรือ, โรงแรม..." aria-label="ค้นหาประโยคภาษาญี่ปุ่น">
+   <span class="jp-count" id="jpCount">แสดง 60 จาก 60 ประโยค</span>
+  </div>
+  <div class="jp-filters" id="jpFilters" aria-label="เลือกหมวดหมู่"></div>
+  <div class="jp-grid" id="jpGrid"></div>
+  <div class="jp-empty" id="jpEmpty">ไม่พบประโยคที่ค้นหา ลองใช้คำอื่นหรือเลือกหมวดทั้งหมด</div>
+  <p class="jp-note">คำลงท้าย “です (desu)” และ “ます (masu)” เป็นรูปสุภาพ เหมาะสำหรับใช้พูดกับพนักงานและคนที่ไม่รู้จัก · กดปุ่ม Copy เพื่อคัดลอกภาษาญี่ปุ่นพร้อมคำอ่านและคำแปล</p>
+ </div>
+</section>
+
 <section class="section" id="tastes"><div class="wrap">
  <div class="section-head"><div><div class="kicker">A table in every town</div><h2>What to eat</h2></div><p class="lead">เมนูท้องถิ่นที่ควรลองระหว่างทาง เลือกตามเมืองเพื่อให้แต่ละวันมีรสชาติของตัวเอง</p></div>
  <div class="two">
@@ -279,5 +325,131 @@ photoModal.addEventListener('click',e=>{if(e.target===photoModal)closePhoto();})
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&photoModal.classList.contains('open'))closePhoto();});
 const scores=[["Takachiho Gorge","ช่องเขาและน้ำตก",10],["Manai Waterfall","น้ำตกในช่องเขา",10],["Daikanbo","จุดชมวิว Aso",9.5],["Kusasenri","ทุ่งหญ้า Aso",9.5],["Mt. Inasa","วิวกลางคืน Nagasaki",9.5],["Kumamoto Castle","ปราสาทคุมาโมโตะ",9.5],["Sakurai Futamigaura","ชายฝั่ง Itoshima",9],["Kinrin Lake","ทะเลสาบ Yufuin",9],["Nanzoin","วัดและพระนอน",9],["Yunotsubo Street","ถนนเดินเล่น Yufuin",8.5],["Dejima","ย่านประวัติศาสตร์",8],["Miyajidake Shrine","ศาลเจ้าและ Path of Light",9.5]];
 document.getElementById('scoreslist').innerHTML=scores.map(s=>`<div class="score"><div><b>${s[0]}</b><small>${s[1]}</small></div><strong>${s[2].toFixed(1)}</strong></div>`).join('');
+
+
+// Japanese Travel Phrases — 60 practical phrases for this itinerary.
+const jpPhrases = [
+{c:"พื้นฐาน",j:"こんにちは。",r:"Konnichiwa.",t:"สวัสดีครับ"},
+{c:"พื้นฐาน",j:"ありがとうございます。",r:"Arigatou gozaimasu.",t:"ขอบคุณมากครับ"},
+{c:"พื้นฐาน",j:"すみません。",r:"Sumimasen.",t:"ขอโทษครับ / ขอรบกวนหน่อยครับ"},
+{c:"พื้นฐาน",j:"お願いします。",r:"Onegaishimasu.",t:"รบกวนด้วยครับ / ขอความกรุณาครับ"},
+{c:"พื้นฐาน",j:"はい、わかりました。",r:"Hai, wakarimashita.",t:"ครับ เข้าใจแล้วครับ"},
+{c:"พื้นฐาน",j:"日本語があまり話せません。",r:"Nihongo ga amari hanasemasen.",t:"ผมพูดภาษาญี่ปุ่นไม่ค่อยได้ครับ"},
+{c:"พื้นฐาน",j:"英語を話せますか？",r:"Eigo o hanasemasu ka?",t:"พูดภาษาอังกฤษได้ไหมครับ"},
+{c:"พื้นฐาน",j:"もう一度お願いします。",r:"Mou ichido onegaishimasu.",t:"รบกวนพูดอีกครั้งได้ไหมครับ"},
+{c:"ซื้อของ",j:"これはいくらですか？",r:"Kore wa ikura desu ka?",t:"อันนี้ราคาเท่าไหร่ครับ"},
+{c:"ซื้อของ",j:"これをください。",r:"Kore o kudasai.",t:"ขออันนี้ครับ"},
+{c:"ซื้อของ",j:"ほかのサイズはありますか？",r:"Hoka no saizu wa arimasu ka?",t:"มีไซซ์อื่นไหมครับ"},
+{c:"ซื้อของ",j:"試着してもいいですか？",r:"Shichaku shite mo ii desu ka?",t:"ลองสวมได้ไหมครับ"},
+{c:"ซื้อของ",j:"袋をください。",r:"Fukuro o kudasai.",t:"ขอถุงด้วยครับ"},
+{c:"ซื้อของ",j:"免税できますか？",r:"Menzei dekimasu ka?",t:"ทำ Tax-free ได้ไหมครับ"},
+{c:"ซื้อของ",j:"クレジットカードは使えますか？",r:"Kurejitto kaado wa tsukaemasu ka?",t:"ใช้บัตรเครดิตได้ไหมครับ"},
+{c:"ซื้อของ",j:"別々に払えますか？",r:"Betsubetsu ni haraemasu ka?",t:"จ่ายแยกกันได้ไหมครับ"},
+{c:"ซื้อของ",j:"これを見せてもらえますか？",r:"Kore o misete moraemasu ka?",t:"ขอดูอันนี้หน่อยได้ไหมครับ"},
+{c:"ร้านอาหาร",j:"二人です。",r:"Futari desu.",t:"มาสองคนครับ"},
+{c:"ร้านอาหาร",j:"メニューをください。",r:"Menyuu o kudasai.",t:"ขอเมนูหน่อยครับ"},
+{c:"ร้านอาหาร",j:"おすすめは何ですか？",r:"Osusume wa nan desu ka?",t:"เมนูแนะนำคืออะไรครับ"},
+{c:"ร้านอาหาร",j:"これを一つお願いします。",r:"Kore o hitotsu onegaishimasu.",t:"ขออันนี้หนึ่งที่ครับ"},
+{c:"ร้านอาหาร",j:"水をください。",r:"Mizu o kudasai.",t:"ขอน้ำเปล่าครับ"},
+{c:"ร้านอาหาร",j:"辛くしないでください。",r:"Karakushinaide kudasai.",t:"กรุณาทำไม่เผ็ดครับ"},
+{c:"ร้านอาหาร",j:"これは何ですか？",r:"Kore wa nan desu ka?",t:"นี่คืออะไรครับ"},
+{c:"ร้านอาหาร",j:"持ち帰りできますか？",r:"Mochikaeri dekimasu ka?",t:"ห่อกลับได้ไหมครับ"},
+{c:"ร้านอาหาร",j:"お会計をお願いします。",r:"Okaikei o onegaishimasu.",t:"เช็กบิลด้วยครับ"},
+{c:"ร้านอาหาร",j:"とてもおいしいです。",r:"Totemo oishii desu.",t:"อร่อยมากครับ"},
+{c:"ถามทาง",j:"トイレはどこですか？",r:"Toire wa doko desu ka?",t:"ห้องน้ำอยู่ที่ไหนครับ"},
+{c:"ถามทาง",j:"駅はどこですか？",r:"Eki wa doko desu ka?",t:"สถานีรถไฟอยู่ที่ไหนครับ"},
+{c:"ถามทาง",j:"ここから遠いですか？",r:"Koko kara tooi desu ka?",t:"จากที่นี่ไกลไหมครับ"},
+{c:"ถามทาง",j:"ここへはどう行けばいいですか？",r:"Koko e wa dou ikeba ii desu ka?",t:"ไปที่นี่ต้องไปอย่างไรครับ"},
+{c:"ถามทาง",j:"地図を見せてください。",r:"Chizu o misete kudasai.",t:"ช่วยดูแผนที่ให้หน่อยครับ"},
+{c:"ถามทาง",j:"この道で合っていますか？",r:"Kono michi de atte imasu ka?",t:"มาทางนี้ถูกไหมครับ"},
+{c:"ถามทาง",j:"近くにコンビニはありますか？",r:"Chikaku ni konbini wa arimasu ka?",t:"มีร้านสะดวกซื้อใกล้ ๆ ไหมครับ"},
+{c:"ถามทาง",j:"写真を撮ってもらえますか？",r:"Shashin o totte moraemasu ka?",t:"ช่วยถ่ายรูปให้หน่อยได้ไหมครับ"},
+{c:"เดินทาง",j:"この電車は博多駅に行きますか？",r:"Kono densha wa Hakata-eki ni ikimasu ka?",t:"รถไฟขบวนนี้ไปสถานีฮากาตะไหมครับ"},
+{c:"เดินทาง",j:"次の駅で降ります。",r:"Tsugi no eki de orimasu.",t:"ผมจะลงสถานีถัดไปครับ"},
+{c:"เดินทาง",j:"切符はどこで買えますか？",r:"Kippu wa doko de kaemasu ka?",t:"ซื้อตั๋วได้ที่ไหนครับ"},
+{c:"เดินทาง",j:"このバスは〇〇に行きますか？",r:"Kono basu wa 〇〇 ni ikimasu ka?",t:"รถบัสคันนี้ไป…ไหมครับ"},
+{c:"เดินทาง",j:"ここで降ろしてください。",r:"Koko de oroshite kudasai.",t:"รบกวนจอดให้ลงตรงนี้ครับ"},
+{c:"เดินทาง",j:"駐車場はどこですか？",r:"Chuushajou wa doko desu ka?",t:"ลานจอดรถอยู่ที่ไหนครับ"},
+{c:"เดินทาง",j:"ガソリンスタンドはどこですか？",r:"Gasorin sutando wa doko desu ka?",t:"ปั๊มน้ำมันอยู่ที่ไหนครับ"},
+{c:"เดินทาง",j:"レンタカーを返却したいです。",r:"Rentakaa o henkyaku shitai desu.",t:"ผมต้องการคืนรถเช่าครับ"},
+{c:"โรงแรม",j:"予約しています。",r:"Yoyaku shite imasu.",t:"ผมจองไว้แล้วครับ"},
+{c:"โรงแรม",j:"チェックインをお願いします。",r:"Chekku-in o onegaishimasu.",t:"ขอเช็กอินครับ"},
+{c:"โรงแรม",j:"荷物を預かってもらえますか？",r:"Nimotsu o azukatte moraemasu ka?",t:"ฝากกระเป๋าไว้ได้ไหมครับ"},
+{c:"โรงแรม",j:"Wi-Fiのパスワードは何ですか？",r:"Wi-Fi no pasuwaado wa nan desu ka?",t:"รหัส Wi-Fi คืออะไรครับ"},
+{c:"โรงแรม",j:"チェックアウトは何時ですか？",r:"Chekkuauto wa nanji desu ka?",t:"เช็กเอาต์กี่โมงครับ"},
+{c:"โรงแรม",j:"タクシーを呼んでもらえますか？",r:"Takushii o yonde moraemasu ka?",t:"ช่วยเรียกแท็กซี่ให้ได้ไหมครับ"},
+{c:"สถานที่ในทริป",j:"高千穂峡のボート乗り場はどこですか？",r:"Takachiho-kyo no booto noriba wa doko desu ka?",t:"ท่าเรือพายที่ช่องเขาทาคาชิโฮะอยู่ที่ไหนครับ"},
+{c:"สถานที่ในทริป",j:"ボートの予約をしています。",r:"Booto no yoyaku o shite imasu.",t:"ผมจองเรือไว้แล้วครับ"},
+{c:"สถานที่ในทริป",j:"今日、ボートに乗れますか？",r:"Kyou, booto ni noremasu ka?",t:"วันนี้ยังสามารถลงเรือได้ไหมครับ"},
+{c:"สถานที่ในทริป",j:"天岩戸神社へはどう行けばいいですか？",r:"Amano Iwato-jinja e wa dou ikeba ii desu ka?",t:"ไปศาลเจ้าอามาโนะอิวาโตะอย่างไรครับ"},
+{c:"สถานที่ในทริป",j:"天安河原まで歩いて何分ですか？",r:"Amano Yasukawara made aruite nanpun desu ka?",t:"เดินไป Amano Yasukawara ใช้เวลากี่นาทีครับ"},
+{c:"สถานที่ในทริป",j:"島原港から熊本港までのフェリーはここですか？",r:"Shimabara-kou kara Kumamoto-kou made no ferii wa koko desu ka?",t:"เรือเฟอร์รี่จากท่าเรือชิมาบาระไปคุมาโมโตะขึ้นที่นี่ใช่ไหมครับ"},
+{c:"สถานที่ในทริป",j:"湯布院の金鱗湖はどこですか？",r:"Yufuin no Kinrin-ko wa doko desu ka?",t:"ทะเลสาบคินรินในยูฟุอินอยู่ที่ไหนครับ"},
+{c:"สถานที่ในทริป",j:"海地獄の入場券はどこで買えますか？",r:"Umi Jigoku no nyuujouken wa doko de kaemasu ka?",t:"ซื้อตั๋วเข้า Umi Jigoku ได้ที่ไหนครับ"},
+{c:"สถานที่ในทริป",j:"宮地嶽神社の大しめ縄を見たいです。",r:"Miyajidake-jinja no ooshimenawa o mitai desu.",t:"ผมอยากไปชมเชือกชิเมนาวะขนาดใหญ่ที่ศาลเจ้ามิยาจิดาเกะครับ"},
+{c:"สถานที่ในทริป",j:"マリンワールドは何時に開きますか？",r:"Marin Waarudo wa nanji ni akimasu ka?",t:"Marine World เปิดกี่โมงครับ"},
+{c:"สถานที่ในทริป",j:"ここで写真を撮ってもいいですか？",r:"Koko de shashin o totte mo ii desu ka?",t:"ถ่ายรูปตรงนี้ได้ไหมครับ"}
+];
+
+const jpCategories = ["ทั้งหมด","พื้นฐาน","ซื้อของ","ร้านอาหาร","ถามทาง","เดินทาง","โรงแรม","สถานที่ในทริป"];
+let jpActiveCategory = "ทั้งหมด";
+const jpGrid = document.getElementById("jpGrid");
+const jpFilters = document.getElementById("jpFilters");
+const jpSearch = document.getElementById("jpSearch");
+const jpCount = document.getElementById("jpCount");
+const jpEmpty = document.getElementById("jpEmpty");
+
+function renderJpFilters(){
+  jpFilters.innerHTML = jpCategories.map(cat =>
+    `<button type="button" class="jp-filter ${cat===jpActiveCategory?'active':''}" data-jpcat="${cat}">${cat}</button>`
+  ).join("");
+}
+function renderJpPhrases(){
+  const q = jpSearch.value.trim().toLowerCase();
+  let visible = 0;
+  jpGrid.innerHTML = jpPhrases.map((p,i) => {
+    const haystack = `${p.c} ${p.j} ${p.r} ${p.t}`.toLowerCase();
+    const show = (jpActiveCategory==="ทั้งหมด" || p.c===jpActiveCategory) && (!q || haystack.includes(q));
+    if(show) visible++;
+    return `<article class="jp-card" ${show?"":"hidden"}>
+      <div class="jp-card-top"><span class="jp-cat">${p.c}</span><span class="jp-num">#${String(i+1).padStart(2,"0")}</span></div>
+      <p class="jp-jp" lang="ja">${p.j}</p>
+      <div class="jp-romaji">Romaji: ${p.r}</div>
+      <div class="jp-thai">${p.t}</div>
+      <div class="jp-card-bottom"><button class="jp-copy" type="button" data-jpcopy="${i}">คัดลอกประโยค</button></div>
+    </article>`;
+  }).join("");
+  jpCount.textContent = `แสดง ${visible} จาก ${jpPhrases.length} ประโยค`;
+  jpEmpty.classList.toggle("show", visible===0);
+}
+renderJpFilters();
+renderJpPhrases();
+jpFilters.addEventListener("click", e=>{
+  const b=e.target.closest("[data-jpcat]");
+  if(!b)return;
+  jpActiveCategory=b.dataset.jpcat;
+  renderJpFilters();
+  renderJpPhrases();
+});
+jpSearch.addEventListener("input",renderJpPhrases);
+jpGrid.addEventListener("click",async e=>{
+  const b=e.target.closest("[data-jpcopy]");
+  if(!b)return;
+  const p=jpPhrases[Number(b.dataset.jpcopy)];
+  const value=`${p.j}\nRomaji: ${p.r}\n${p.t}`;
+  try{
+    await navigator.clipboard.writeText(value);
+    b.textContent="คัดลอกแล้ว ✓";
+  }catch(err){
+    const ta=document.createElement("textarea");
+    ta.value=value;ta.style.position="fixed";ta.style.opacity="0";
+    document.body.appendChild(ta);ta.select();
+    try{document.execCommand("copy");b.textContent="คัดลอกแล้ว ✓";}
+    catch(e){b.textContent="คัดลอกไม่สำเร็จ";}
+    ta.remove();
+  }
+  setTimeout(()=>{b.textContent="คัดลอกประโยค";},1600);
+});
+
 </script>
 </body></html>
