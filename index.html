@@ -18,6 +18,10 @@
 .section{padding:82px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:34px}.kicker{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:#8b7958;font-weight:700}.section h2{font:600 clamp(34px,5vw,52px)/1.1 var(--serif);margin:8px 0 0;letter-spacing:-.03em}.lead{max-width:500px;color:var(--muted);font-size:14px}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);background:var(--forest);color:white;border-radius:4px;margin-top:-1px;position:relative;z-index:2}.stat{padding:25px 28px;border-right:1px solid #ffffff22}.stat:last-child{border:0}.stat strong{display:block;font:600 30px var(--serif)}.stat span{font-size:11px;color:#c4d0c6;letter-spacing:.08em;text-transform:uppercase}
 .route{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.route-card{background:var(--card);padding:20px;border:1px solid var(--line);min-height:130px}.route-card small{color:#9b845a;letter-spacing:.14em;font-weight:700}.route-card b{display:block;font:600 20px var(--serif);margin:9px 0 4px}.route-card span{font-size:12px;color:var(--muted)}
+.map-overview{background:var(--card);border:1px solid var(--line);padding:24px;margin-top:18px;display:grid;grid-template-columns:1.15fr .85fr;gap:22px;align-items:center}.map-overview iframe{width:100%;height:300px;border:0;filter:saturate(.8)}.map-copy p{font-size:13px;color:var(--muted)}.map-cta{display:inline-block;margin-top:8px;background:var(--forest);color:white;text-decoration:none;padding:10px 15px;font-size:12px;border-radius:2px}.map-note{font-size:10px;color:var(--muted)}
+@media(max-width:850px){.map-overview{grid-template-columns:1fr}.map-overview iframe{height:260px}}
+.map-overview{background:var(--card);border:1px solid var(--line);padding:24px;margin-top:18px;display:grid;grid-template-columns:1.15fr .85fr;gap:22px;align-items:center}.map-overview iframe{width:100%;height:300px;border:0;filter:saturate(.8)}.map-copy p{font-size:13px;color:var(--muted)}.map-copy a,.daylinks a{display:inline-block}.map-cta{display:inline-block;margin-top:8px;background:var(--forest);color:white;text-decoration:none;padding:10px 15px;font-size:12px;border-radius:2px}.map-note{font-size:10px;color:var(--muted)}
+@media(max-width:850px){.map-overview{grid-template-columns:1fr}.map-overview iframe{height:260px}}
 .controls{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 28px}.daybtn{border:1px solid #d8d7cc;background:transparent;border-radius:30px;padding:9px 16px;font-size:12px;color:#536158;cursor:pointer}.daybtn.active,.daybtn:hover{background:var(--forest);border-color:var(--forest);color:white}
 .day{display:grid;grid-template-columns:310px 1fr;background:var(--card);border:1px solid var(--line);margin-bottom:18px;overflow:hidden}.day[hidden]{display:none}.dayvisual{min-height:310px;position:relative;background:#d5d8cf center/cover}.dayvisual:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,28,22,.55),transparent 65%)}.daylabel{position:absolute;z-index:1;bottom:22px;left:24px;color:white}.daylabel small{font-size:10px;letter-spacing:.18em;text-transform:uppercase}.daylabel b{display:block;font:600 32px var(--serif)}.daybody{padding:27px 30px}.daytop{display:flex;justify-content:space-between;gap:15px;align-items:start}.daytop h3{font:600 26px var(--serif);margin:0}.weather{white-space:nowrap;border:1px solid var(--line);padding:6px 10px;font-size:11px;color:#6c786f}.daydesc{color:var(--muted);font-size:13px;margin:7px 0 20px}.timeline{border-left:1px solid #d8d9ce;margin-left:6px;padding-left:20px}.event{position:relative;padding:0 0 15px;display:grid;grid-template-columns:94px 1fr;gap:10px}.event:before{content:"";position:absolute;left:-25px;top:7px;width:8px;height:8px;border-radius:50%;background:var(--gold);border:2px solid var(--card)}.event time{font-size:11px;color:#9a8052;font-weight:700}.event div{font-size:13px}.event strong{font-weight:700}.event em{display:block;color:var(--muted);font-size:11px;font-style:normal;margin-top:2px}
 .tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:14px}.tag{background:#f1f0e8;padding:5px 9px;font-size:10px;color:#536158;border-radius:2px}.daylinks{display:flex;gap:16px;margin-top:16px;font-size:11px;color:#6f7d70}.daylinks a{text-decoration:none;border-bottom:1px solid #bdc6b9}
@@ -32,22 +36,62 @@
 @media(max-width:850px){.navlinks{display:none}.hero{min-height:620px}.stats{grid-template-columns:repeat(2,1fr)}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid #ffffff22}.route{grid-template-columns:repeat(2,1fr)}.day{grid-template-columns:1fr}.dayvisual{min-height:230px}.hotels{grid-template-columns:repeat(2,1fr)}.hotel:last-child{grid-column:span 2}.section{padding:62px 0}}
 @media(max-width:560px){.wrap{width:min(100% - 28px,1160px)}.hero{min-height:590px}.hero-content{padding-bottom:55px}.hero p{font-size:14px}.hero-meta{gap:18px}.section-head{display:block}.lead{margin-top:14px}.stats{border-radius:0}.stat{padding:19px}.stat strong{font-size:25px}.route{gap:8px}.route-card{padding:15px;min-height:118px}.route-card b{font-size:17px}.daybody{padding:22px 18px}.daytop{display:block}.weather{display:inline-block;margin-top:10px}.event{grid-template-columns:76px 1fr}.two{grid-template-columns:1fr}.hotels{grid-template-columns:1fr 1fr}.hotel{padding:14px}.hotel h3{font-size:16px}.scorelist{grid-template-columns:1fr}.tipgrid{grid-template-columns:1fr}.footerin{display:block}}
 
-.parking-intro{max-width:760px;color:var(--muted);font-size:13px;margin:-12px 0 28px}
-.parking-day{margin:22px 0 30px}.parking-day h3{font:600 24px var(--serif);margin:0 0 12px;color:var(--forest)}
-.parking-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.parking-card{background:var(--card);border:1px solid var(--line);padding:18px 20px;border-radius:3px;min-width:0}
-.parking-card h4{font-size:14px;margin:0 0 7px}.parking-card p{font-size:12px;color:var(--muted);margin:5px 0}.parking-card .status{display:inline-block;font-size:10px;letter-spacing:.04em;padding:3px 7px;background:#edf1eb;color:#405c48;margin:0 0 8px;border-radius:2px}
-.parking-card .status.warn{background:#f6eee0;color:#8a642d}.parking-card .status.neutral{background:#eef0f0;color:#58625d}
-.parking-card a{display:inline-block;font-size:11px;color:#80663e;margin:7px 12px 0 0;text-decoration:none;border-bottom:1px solid #cdbb9b}
-.parking-hotel{background:#f2f1e9;border-left:3px solid var(--gold);padding:11px 13px;margin-top:10px}
-.parking-sources{font-size:11px;color:var(--muted);margin-top:22px;line-height:2}
-.parking-sources a{color:#80663e;margin-right:12px}
-@media(max-width:650px){.parking-grid{grid-template-columns:1fr}.parking-card{padding:16px}}
+.day-route{margin-top:20px;padding:18px;background:#f3f2eb;border:1px solid var(--line);border-radius:8px;min-width:0;max-width:100%;overflow:hidden;box-sizing:border-box}
+.day-route-head{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:6px 12px;margin-bottom:13px}
+.day-route-head b{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--forest)}
+.day-route-head span{font-size:10px;color:var(--muted)}
+.route-stops{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;width:100%;min-width:0;padding:0;margin:0;overflow:visible;box-sizing:border-box}
+.route-stop{box-sizing:border-box;min-width:0;width:100%;min-height:78px;display:flex;flex-direction:column;justify-content:center;gap:7px;padding:11px 12px;background:var(--card);border:1px solid #dcded4;text-decoration:none;border-radius:6px;overflow-wrap:anywhere;transition:border-color .18s,transform .18s}
+.route-stop:hover{border-color:var(--moss);background:#fff;transform:translateY(-1px)}
+.route-stop small{font-size:9px;color:#9b845a;font-weight:700;letter-spacing:.1em}
+.route-stop b{font-size:12px;line-height:1.4;font-weight:600;overflow-wrap:anywhere}
+.route-arrow{display:none}
+.route-hint{font-size:10px;line-height:1.5;color:var(--muted);margin:12px 0 0}
+@media(max-width:760px){.route-stops{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.day-route{padding:14px}}
+@media(max-width:360px){.route-stops{grid-template-columns:minmax(0,1fr)}.route-stop{min-height:64px;padding:10px 12px}.route-stop b{font-size:12px}}
+
+
+/* Japanese travel phrases */
+.jp-intro{max-width:620px;color:var(--muted);font-size:13px}
+.jp-tools{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;margin:24px 0 16px;align-items:center}
+.jp-search{width:100%;border:1px solid var(--line);background:var(--card);padding:13px 15px;border-radius:5px;color:var(--ink);font:inherit;font-size:13px;outline:none}
+.jp-search:focus{border-color:var(--moss);box-shadow:0 0 0 3px #82947d22}
+.jp-count{font-size:11px;color:var(--muted);white-space:nowrap}
+.jp-filters{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 20px}
+.jp-filter{border:1px solid #d8d7cc;background:transparent;border-radius:30px;padding:8px 13px;font:inherit;font-size:11px;color:#536158;cursor:pointer}
+.jp-filter.active,.jp-filter:hover{background:var(--forest);border-color:var(--forest);color:white}
+.jp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.jp-card{background:var(--card);border:1px solid var(--line);padding:17px 18px;border-radius:4px;min-width:0}
+.jp-card[hidden]{display:none}
+.jp-card-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:9px}
+.jp-cat{font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:#92794f;font-weight:700}
+.jp-num{font-size:10px;color:#a5a69b}
+.jp-jp{font-family:"Noto Sans JP","Noto Sans",sans-serif;font-size:22px;line-height:1.45;font-weight:600;overflow-wrap:anywhere;margin:0 0 5px;color:var(--forest)}
+.jp-romaji{font-size:11px;color:#7b837b;margin-bottom:8px;overflow-wrap:anywhere}
+.jp-thai{font-size:13px;color:var(--ink);line-height:1.55}
+.jp-card-bottom{display:flex;justify-content:flex-end;margin-top:12px}
+.jp-copy{border:1px solid #d8d7cc;background:transparent;color:var(--forest);border-radius:3px;padding:6px 10px;font:inherit;font-size:10px;cursor:pointer}
+.jp-copy:hover{background:#f1f0e8}
+.jp-empty{display:none;background:var(--card);border:1px dashed var(--line);padding:24px;text-align:center;color:var(--muted);font-size:13px}
+.jp-empty.show{display:block}
+.jp-note{font-size:10px;color:var(--muted);margin-top:15px}
+@media(max-width:700px){.jp-tools{grid-template-columns:1fr;gap:7px}.jp-count{white-space:normal}.jp-grid{grid-template-columns:1fr}.jp-card{padding:15px}.jp-jp{font-size:21px}}
+
+
+.parking-notes{margin:18px 0 4px;padding:16px 18px;background:#f7f5ef;border:1px solid #dedbcf;border-left:3px solid var(--gold);border-radius:4px}
+.parking-notes h4{margin:0 0 10px;font:600 18px var(--serif);color:var(--forest)}
+.parking-item{padding:9px 0;border-top:1px solid #e6e3d9;font-size:12px;color:#526158}
+.parking-item:first-of-type{border-top:0}
+.parking-item b{color:var(--ink)}
+.parking-item a{display:inline-block;margin-left:5px;color:#7c6846;text-decoration:none;border-bottom:1px dotted #b9a47d}
+.parking-disclaimer{font-size:10px;color:#7b837b;margin:9px 0 0}
+.hotel-parking{display:block;margin-top:9px;padding-top:9px;border-top:1px solid var(--line);font-size:10px;color:#59675e;line-height:1.55}
+.hotel-parking b{color:var(--forest)}
 
 </style>
 </head>
 <body>
-<header class="nav"><div class="wrap navin"><div class="brand">KYUSHU / FIELD NOTES</div><nav class="navlinks"><a href="#itinerary">Itinerary</a><a href="#stays">Hotels</a><a href="#parking">Parking</a><a href="#tastes">Food</a><a href="#guide">Travel notes</a></nav></div></header>
+<header class="nav"><div class="wrap navin"><div class="brand">KYUSHU / FIELD NOTES</div><nav class="navlinks"><a href="#itinerary">Itinerary</a><a href="#stays">Hotels</a><a href="#tastes">Food</a><a href="#japanese">Japanese phrases</a><a href="#guide">Travel notes</a></nav></div></header>
 <section class="hero">
  <div class="wrap hero-content">
   <div class="eyebrow">A winter journey through southern Japan</div>
@@ -66,9 +110,13 @@
   <div class="route-card"><small>DAY 03</small><b>Kumamoto → Aso</b><span>Castle town & highlands</span></div>
   <div class="route-card"><small>DAY 04</small><b>Aso → Takachiho → Beppu</b><span>Gorge & onsen town</span></div>
   <div class="route-card"><small>DAY 05</small><b>Beppu → Yufuin → Fukuoka</b><span>Hot springs & slow streets</span></div>
-  <div class="route-card"><small>DAY 06</small><b>Nanzoin → Munakata → Miyajidake</b><span>Train & bus day</span></div>
-  <div class="route-card"><small>DAY 07</small><b>Fukuoka Shopping</b><span>Hakata · Tenjin · Canal City</span></div>
+  <div class="route-card"><small>DAY 06</small><b>Nanzoin → Miyajidake</b><span>Temple & coastal shrine</span></div>
+  <div class="route-card"><small>DAY 07</small><b>Marine World → Momochi → Fukuoka Tower</b><span>Seaside visit & evening shopping</span></div>
   <div class="route-card"><small>DAY 08</small><b>Fly home</b><span>Fukuoka Airport · 08:55</span></div>
+ </div>
+ <div class="map-overview">
+  <iframe title="Kyushu trip overview map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Fukuoka%2C%20Itoshima%2C%20Nagasaki%2C%20Shimabara%2C%20Kumamoto%2C%20Aso%2C%20Takachiho%2C%20Beppu%2C%20Yufuin&output=embed"></iframe>
+  <div class="map-copy"><div class="kicker">Route map</div><h3 style="font:600 27px var(--serif);margin:8px 0">Follow the Kyushu loop.</h3><p>แผนที่ภาพรวมเมืองและพื้นที่หลักของทริป ตั้งแต่ Fukuoka, Itoshima, Nagasaki, Shimabara, Kumamoto, Aso, Takachiho, Beppu และ Yufuin</p><a class="map-cta" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Fukuoka%2C%20Itoshima%2C%20Nagasaki%2C%20Shimabara%2C%20Kumamoto%2C%20Aso%2C%20Takachiho%2C%20Beppu%2C%20Yufuin">เปิดแผนที่เส้นทางทั้งหมด ↗</a><p class="map-note">แผนที่นี้ใช้ดูตำแหน่งเมืองและจุดหมายหลัก ไม่ใช่เส้นทางขับรถนำทางแบบ turn-by-turn โดยช่วง Shimabara–Kumamoto เดินทางด้วยเรือ Ocean Arrow</p></div>
  </div>
 </div></section>
 <section class="section" id="itinerary" style="background:#eeede6"><div class="wrap">
@@ -76,6 +124,25 @@
  <div class="controls" id="filters"></div>
  <div id="days"></div>
 </div></section>
+
+<section class="section" id="japanese" style="background:#f5f3ed">
+ <div class="wrap">
+  <div class="section-head">
+   <div><div class="kicker">Speak a little, travel a lot</div><h2>Japanese travel phrases</h2></div>
+   <p class="lead">ประโยคภาษาญี่ปุ่น 127 ประโยคที่ใช้ได้จริงตลอดทริป พร้อมคำอ่าน Romaji และความหมายภาษาไทย ค้นหาหรือเลือกหมวดหมู่ได้</p>
+  </div>
+  <p class="jp-intro">ไม่จำเป็นต้องพูดให้สมบูรณ์แบบ แค่เริ่มด้วย “Sumimasen” (ขอโทษนะครับ/ขอรบกวน) แล้วตามด้วยประโยคสั้น ๆ ก็ช่วยให้สื่อสารได้ง่ายขึ้น</p>
+  <div class="jp-tools">
+   <input class="jp-search" id="jpSearch" type="search" placeholder="ค้นหาคำ เช่น ห้องน้ำ, ราคา, เรือ, โรงแรม..." aria-label="ค้นหาประโยคภาษาญี่ปุ่น">
+   <span class="jp-count" id="jpCount">แสดง 60 จาก 60 ประโยค</span>
+  </div>
+  <div class="jp-filters" id="jpFilters" aria-label="เลือกหมวดหมู่"></div>
+  <div class="jp-grid" id="jpGrid"></div>
+  <div class="jp-empty" id="jpEmpty">ไม่พบประโยคที่ค้นหา ลองใช้คำอื่นหรือเลือกหมวดทั้งหมด</div>
+  <p class="jp-note">คำลงท้าย “です (desu)” และ “ます (masu)” เป็นรูปสุภาพ เหมาะสำหรับใช้พูดกับพนักงานและคนที่ไม่รู้จัก · กดปุ่ม Copy เพื่อคัดลอกภาษาญี่ปุ่นพร้อมคำอ่านและคำแปล</p>
+ </div>
+</section>
+
 <section class="section" id="tastes"><div class="wrap">
  <div class="section-head"><div><div class="kicker">A table in every town</div><h2>What to eat</h2></div><p class="lead">เมนูท้องถิ่นที่ควรลองระหว่างทาง เลือกตามเมืองเพื่อให้แต่ละวันมีรสชาติของตัวเอง</p></div>
  <div class="two">
@@ -91,62 +158,22 @@
    <div class="foodrow"><b>Hakata Ramen</b><span>ทงคตสึราเมน เส้นเล็ก</span></div>
    <div class="foodrow"><b>Motsunabe</b><span>หม้อไฟเครื่องในวัวและผัก</span></div>
    <div class="foodrow"><b>Mizutaki</b><span>หม้อไฟไก่สไตล์ฮากาตะ</span></div>
-   <div class="foodrow"><b>Munakata Seafood</b><span>อาหารทะเลสดจากชายฝั่ง Munakata</span></div>
+   <div class="foodrow"><b>Umegae Mochi</b><span>โมจิไส้ถั่วแดงจาก Dazaifu</span></div>
    <div class="foodrow"><b>Yufuin Pudding</b><span>พุดดิ้งและขนมหวานท้องถิ่น</span></div>
    <div class="foodrow"><b>Amaou Strawberry</b><span>สตรอว์เบอร์รีพันธุ์ดังของ Fukuoka</span></div>
   </div>
  </div>
 </div></section>
 <section class="section" id="stays" style="background:#eeede6"><div class="wrap">
- <div class="section-head"><div><div class="kicker">Rest stops</div><h2>Where we stay</h2></div><p class="lead">โรงแรมตามแผน 7 คืน โดยแสดงข้อมูลที่จอดรถเฉพาะช่วงที่ยังใช้รถเช่า</p></div>
+ <div class="section-head"><div><div class="kicker">Rest stops</div><h2>Where we stay</h2></div><p class="lead">โรงแรมตามแผน 7 คืน ชื่อโรงแรม Kumamoto ให้ตรวจสอบกับใบจองอีกครั้ง เพราะมีการใช้ชื่อใกล้เคียงกันในบทสนทนาก่อนหน้า</p></div>
  <div class="hotels">
-  <article class="hotel"><div class="date">06 DEC · 1 NIGHT</div><h3>Cuore Nagasaki Ekimae</h3><p>นางาซากิ</p><div class="nights">Q-bic Parking ใกล้โรงแรม · ¥1,400/คืน · สูงไม่เกิน 2 ม.</div></article>
-  <article class="hotel"><div class="date">07 DEC · 1 NIGHT</div><h3>Hotel Premium Grids Kumamoto</h3><p>คุมาโมโตะ</p><div class="nights">มีที่จอด 9 คัน · ¥2,000/คืน · มาก่อนได้ก่อน</div></article>
-  <article class="hotel"><div class="date">08 DEC · 1 NIGHT</div><h3>Super Hotel Premier Aso Kumamoto Airport</h3><p>โซน Aso / Kumamoto Airport</p><div class="nights">มีที่จอดรถฟรีภายในโรงแรม</div></article>
-  <article class="hotel"><div class="date">09 DEC · 1 NIGHT</div><h3>Super Hotel Beppu Ekimae</h3><p>เบปปุ</p><div class="nights">ลานโรงแรม/ลานพาร์ตเนอร์ · ¥500/คืน</div></article>
-  <article class="hotel"><div class="date">10–12 DEC · 3 NIGHTS</div><h3>SMART PLACE iNN Hakata-Gion</h3><p>ฟุกุโอกะ</p><div class="nights">คืนรถเช่าแล้วตั้งแต่ 10 ธ.ค. · เดินทางด้วยรถไฟ/รถบัส ไม่ต้องใช้ที่จอดรถ</div></article>
+  <article class="hotel"><div class="date">06 DEC · 1 NIGHT</div><h3>Cuore Nagasaki Ekimae</h3><p>นางาซากิ</p><div class="nights">ใกล้สถานี Nagasaki</div><div class="hotel-parking"><b>ที่จอดรถ:</b> ใช้ Q-bic Parking ใกล้โรงแรม ¥1,400/คืน (15:00–10:00) จำกัดความสูง 2 ม.</div></article>
+  <article class="hotel"><div class="date">07 DEC · 1 NIGHT</div><h3>Hotel Premium Grids Kumamoto</h3><p>คุมาโมโตะ</p><div class="nights">ชื่อในแผนล่าสุด · ตรวจสอบใบจอง</div><div class="hotel-parking"><b>ที่จอดรถ:</b> มีที่จอดโรงแรม 9 ช่อง ¥2,000/คืน (15:00–11:00) ไม่รับจองล่วงหน้า มาก่อนได้ก่อน; หากเต็มใช้ลานเสียค่าจอดใกล้เคียง</div></article>
+  <article class="hotel"><div class="date">08 DEC · 1 NIGHT</div><h3>Super Hotel Premier Aso Kumamoto Airport</h3><p>โซน Aso / Kumamoto Airport</p><div class="nights">ฐานสำหรับเที่ยว Aso</div><div class="hotel-parking"><b>ที่จอดรถ:</b> มีที่จอดฟรีของโรงแรม</div></article>
+  <article class="hotel"><div class="date">09 DEC · 1 NIGHT</div><h3>Super Hotel Beppu Ekimae</h3><p>เบปปุ</p><div class="nights">ใกล้สถานี Beppu</div><div class="hotel-parking"><b>ที่จอดรถ:</b> มีลานด้านหลังโรงแรม ประมาณ 99 ช่อง ¥500/คืน มาก่อนได้ก่อน ไม่รับจองล่วงหน้า (15:00–10:00)</div></article>
+  <article class="hotel"><div class="date">10–12 DEC · 3 NIGHTS</div><h3>SMART PLACE iNN Hakata-Gion</h3><p>ฟุกุโอกะ</p><div class="nights">พักต่อเนื่องจนวันกลับ</div></article>
  </div>
 </div></section>
-
-<section class="section" id="parking" style="background:#eeede6"><div class="wrap">
- <div class="section-head"><div><div class="kicker">Drive smart</div><h2>Parking & access</h2></div><p class="lead">ตรวจสอบที่จอดรถของจุดเที่ยวและโรงแรมตามแผนล่าสุด รวมถึงลานสำรองเมื่อที่จอดหลักเต็ม ข้อมูลราคา/เวลาเป็นข้อมูลที่ตรวจสอบล่าสุด ณ 4 ธันวาคม 2026 และอาจเปลี่ยนตามป้ายหน้างาน</p></div>
- <p class="parking-intro">ช่วงเช่ารถตามแผนคือ 6–10 ธ.ค. (คืนรถ Fukuoka Airport ประมาณ 19:00 น. วันที่ 10 ธ.ค.) วันที่ 11–12 ธ.ค. (DAY 06–07) คืนรถเช่าไปแล้ว ใช้รถไฟ/รถบัสและเดินเท้า จึงตัดข้อมูลที่จอดรถของสถานที่เที่ยวและโรงแรมในสองวันนี้ออกทั้งหมด</p>
- <div class="parking-day"><h3>DAY 01 · 6 ธ.ค. · Itoshima → Nagasaki</h3><div class="parking-grid">
-  <article class="parking-card"><span class="status">มีที่จอด</span><h4>Sakurai Futamigaura</h4><p><b>Itoshima City Futamigaura Parking Lot</b> ลานเทศบาล 47 ช่อง เปิด 24 ชม. ¥300/ชั่วโมง (10 นาทีแรกฟรี) ใช้ลานนี้เท่านั้น ไม่จอดริมถนนเมื่อเต็ม</p><a href="https://www.google.com/maps/search/?api=1&query=Itoshima+City+Futamigaura+Parking+Lot">Google Maps · ที่จอดรถ</a><a href="https://unmeguri.lmp.jp/en/places/fukuoka-sakurai-futamigaura">ข้อมูลค่าจอด</a></article>
-  <article class="parking-card"><span class="status neutral">ขึ้นกับจุดแวะย่อย</span><h4>Itoshima จุดแวะอื่น ๆ</h4><p>จุดแวะใน Itoshima ที่ยังไม่ได้ล็อกชื่อร้าน/ชายหาด ให้ใช้ลานจอดของสถานที่นั้นโดยตรง หากเป็นจุดชายฝั่งให้ใช้ลานสาธารณะที่มีป้าย หลีกเลี่ยงการจอดไหล่ทางหรือหน้าร้านที่ไม่ได้ใช้บริการ</p><a href="https://www.google.com/maps/search/?api=1&query=public+parking+Itoshima+Fukuoka">Google Maps · Public parking in Itoshima</a></article>
-  <article class="parking-card"><span class="status">มีลานจอดของเทศบาล</span><h4>Nagasaki Peace Park</h4><p><b>Heiwa Park Parking</b> รวม 88 ช่อง (พื้นดิน 48 + ใต้ดิน 40) · พื้นดินเปิด 24 ชม.; ใต้ดิน 07:00–20:00 · ราคาเริ่ม ¥260/ชั่วโมงแรก และหลัง 2 ชม. มีอัตราเหมาจ่ายช่วงกลางวันตามประกาศเทศบาล</p><a href="https://www.google.com/maps/search/?api=1&query=Heiwa+Park+Parking+Nagasaki">Google Maps · Heiwa Park Parking</a><a href="https://www.city.nagasaki.lg.jp/page/4443.html">อัตรา/เวลาจอดจากเทศบาล</a></article>
-  <article class="parking-card"><span class="status warn">ไม่มีที่จอดของสถานที่</span><h4>Glover Garden</h4><p>เว็บไซต์ท่องเที่ยวเมือง Nagasaki ยืนยันว่าไม่มีที่จอดรถของสวนเอง · แนะนำ <b>Matsugaemachi No.2 Parking</b> ซึ่งเป็นลานเทศบาลเสียเงินใกล้ Minami-Yamate; หากเต็มให้ค้นหาลานสาธารณะรอบ Oura / Matsugae และตรวจป้ายราคา-เวลา ณ ทางเข้า</p><p>เวลาเปิดปกติ 08:00–18:00 · รับเข้ารอบสุดท้ายก่อนปิด 20 นาที ดังนั้นเวลา 15:45 ยังมีเวลาเที่ยวประมาณ 1 ชม. 55 นาที</p><a href="https://www.google.com/maps/search/?api=1&query=Matsugaemachi+No.2+Parking+Nagasaki">Google Maps · Matsugaemachi No.2</a><a href="https://www.at-nagasaki.jp/spot/101">ข้อมูลสวน/ยืนยันไม่มีที่จอด</a><a href="https://www.city.nagasaki.lg.jp/page/4443.html">ลานเทศบาลและอัตราค่าจอด</a></article>
-  <article class="parking-card"><span class="status warn">มีข้อจำกัดวันอาทิตย์</span><h4>Mt. Inasa Observation Platform</h4><p>วันที่ 6 ธ.ค. เป็นวันอาทิตย์ ลานยอดเขา 38 ช่อง <b>ห้ามรถทั่วไปเข้า 18:00–22:00</b> · แนะนำจอด <b>Inasayama Midway Parking</b> ฟรี 400 ช่อง (09:00–22:00) แล้วขึ้น Slope Car หรือ <b>Fuchi-jinja Ropeway Station</b> ฟรี 14 ช่อง แล้วขึ้น Ropeway</p><a href="https://www.google.com/maps/search/?api=1&query=Nagasaki+Ropeway+Fuchi+Shrine+Station+Parking">Google Maps · Ropeway Station Parking</a><a href="https://www.google.com/maps/search/?api=1&query=Inasayama+Midway+Parking+Lot">Google Maps · Midway Parking</a><a href="https://www.discover-nagasaki.com/en/featured-topics/access_mtinasa">ข้อมูลทางการ/ข้อจำกัด</a></article>
- </div></div>
- <div class="parking-day"><h3>DAY 02 · 7 ธ.ค. · Nagasaki → Shimabara → Kumamoto</h3><div class="parking-grid">
-  <article class="parking-card"><span class="status neutral">ใช้ลานเสียเงินใกล้เคียง</span><h4>Dejima</h4><p>ให้ค้นหา <b>Dejima Parking Lot</b> หรือ coin parking รอบ Dejimamachi / Dejima Wharf · เลือกลานที่มีช่องว่างและตรวจอัตรารายชั่วโมง/เพดานรายวันบนป้ายก่อนเข้า (จำนวนช่องและราคาอาจเปลี่ยน จึงไม่ระบุตัวเลขตายตัว)</p><a href="https://www.google.com/maps/search/?api=1&query=Dejima+Parking+Lot+Nagasaki">Google Maps · Dejima Parking</a></article>
-  <article class="parking-card"><span class="status neutral">รถขึ้นเรือ ไม่ต้องจอดค้าง</span><h4>Shimabara Port / Ferry</h4><p>หากนำรถเช่าขึ้นเรือ ให้เข้าช่องรอรถตามคำแนะนำพนักงานและเช็กอินตามเวลาของผู้ให้บริการ ไม่ต้องหาที่จอดรถแยกต่างหาก หากไม่ได้เอารถขึ้นเรือให้ใช้ลานจอดของท่าเรือตามป้าย</p><a href="https://www.google.com/maps/search/?api=1&query=Shimabara+Port">Google Maps · Shimabara Port</a></article>
-  <article class="parking-card"><span class="status">มีลานจอดของปราสาท</span><h4>Kumamoto Castle</h4><p>แนะนำ <b>Ninomaru Parking</b> 210 ช่อง เปิด ก.ย.–มิ.ย. 08:00–18:30 (เข้าล่าสุด 17:30) รถยนต์ ¥400/2 ชม. + ¥200/ชม. ถ้าเต็มใช้ <b>Sannomaru 2nd Parking</b> หรือ Josaien Parking (พื้นที่บางส่วนอาจปิด/จำกัด)</p><a href="https://www.google.com/maps/search/?api=1&query=Kumamoto+Castle+Ninomaru+Parking+Lot">Google Maps · Ninomaru</a><a href="https://castle.kumamoto-guide.jp/en/access/">ข้อมูลทางการ</a></article>
- </div></div>
- <div class="parking-day"><h3>DAY 03 · 8 ธ.ค. · Kumamoto → Aso</h3><div class="parking-grid">
-  <article class="parking-card"><span class="status">จอดฟรีในพื้นที่</span><h4>Daikanbo Viewpoint</h4><p>มีลานจอดรถฟรีบริเวณจุดชมวิว/ร้านค้า เดินขึ้นจุดชมวิวต่ออีกเล็กน้อย</p><a href="https://www.google.com/maps/search/?api=1&query=Daikanbo+Parking+Lot+Aso">Google Maps · Daikanbo Parking</a></article>
-  <article class="parking-card"><span class="status">มีลานจอดที่สถานที่</span><h4>Kusasenri / Aso Volcano Museum</h4><p>ใช้ <b>Kusasenri Parking Lot</b> ลานหลักแบบเสียค่าจอด รองรับการเที่ยวทุ่งหญ้าและพิพิธภัณฑ์ในจุดเดียวกัน หากไป Nakadake ต่อให้ใช้ลาน Aso Sanjo ตามระบบตั๋วจอด/ป้ายหน้างาน</p><a href="https://www.google.com/maps/search/?api=1&query=Kusasenri+Parking+Lot">Google Maps · Kusasenri Parking</a><a href="https://www.google.com/maps/search/?api=1&query=Aso+Sanjo+Parking+Lot">Google Maps · Aso Sanjo Parking</a></article>
- </div></div>
- <div class="parking-day"><h3>DAY 04 · 9 ธ.ค. · Aso → Takachiho → Beppu</h3><div class="parking-grid">
-  <article class="parking-card"><span class="status">ใช้ลานของศาลเจ้า</span><h4>Amano Iwato Shrine + Amanoyasukawara</h4><p>จอดที่ลานของ Amanoiwato Shrine หมายเลข 1, 2 หรือ 3 แล้วเดินจาก Nishi Hongu ไป Amanoyasukawara ห้ามนำทางไปจอดที่ร้าน Sakamoto Shoten หรือจอดริมถนน</p><a href="https://www.google.com/maps/search/?api=1&query=Amanoiwato+Shrine+Parking+Lot">Google Maps · Parking 1–3</a><a href="https://amanoiwato-jinja.jp/en/pages/33/">คำแนะนำทางการ</a></article>
-  <article class="parking-card"><span class="status">จอดฟรี</span><h4>Takachiho Shrine</h4><p>มีลานจอดฟรีประมาณ 100 คัน อยู่ใกล้ศาลเจ้า หากมีงานพิธีให้ทำตามเจ้าหน้าที่จัดการจราจร</p><a href="https://www.google.com/maps/search/?api=1&query=Takachiho+Shrine+Parking+Lot">Google Maps · Takachiho Shrine Parking</a></article>
-  <article class="parking-card"><span class="status warn">เลือก P ตามที่ว่าง</span><h4>Takachiho Gorge / Boat</h4><p>ลานทางการ: P1 Oshioi ¥1,000 · P2 Araragi ¥1,000 · P3 Ohashi ¥800 · P4 Oshikata ¥500 (เริ่มเก็บเงิน 1 เม.ย. 2026; 60 นาทีแรกฟรีตามประกาศ) · P5 Taguchino (ตรวจป้ายราคา) รถกว้างเกิน 2 ม. หรือยาวเกิน 5 ม. อาจเข้าไม่ได้ ห้ามจอดริมถนน</p><a href="https://www.google.com/maps/search/?api=1&query=Takachiho+Gorge+Oshioi+Parking+Lot">Google Maps · P1 Oshioi</a><a href="https://www.takachiho-kanko.info/sightseeing/18/">ข้อมูลลานจอดทางการ</a></article>
- </div></div>
- <div class="parking-day"><h3>DAY 05 · 10 ธ.ค. · Beppu → Yufuin → Fukuoka</h3><div class="parking-grid">
-  <article class="parking-card"><span class="status">จอดฟรีที่แหล่งเที่ยว</span><h4>Umi Jigoku / Beppu Jigoku</h4><p>แต่ละบ่อนรกมีที่จอดของตัวเอง รวมทุกจุดประมาณ 615 ช่อง แนะนำจอด Umi Jigoku แล้วเดินเที่ยวบ่อนใกล้เคียงในโซน Kannawa</p><a href="https://www.google.com/maps/search/?api=1&query=Umi+Jigoku+Parking+Lot">Google Maps · Umi Jigoku Parking</a><a href="https://oita-tourism.com/en/attractions/detail_1008.html">ข้อมูลทางการ</a></article>
-  <article class="parking-card"><span class="status warn">ลานเสียเงินใกล้ทะเลสาบ</span><h4>Kinrin Lake</h4><p>ไม่มีลานฟรีสาธารณะของทะเลสาบ แนะนำ <b>Seiwa Park Kinrinko</b> หรือ <b>Times Yufuin Lake Kinrin</b> ซึ่งอยู่ใกล้ทางเดินริมทะเลสาบ</p><a href="https://www.google.com/maps/search/?api=1&query=Seiwa+Park+Kinrinko">Google Maps · Seiwa Park</a><a href="https://www.google.com/maps/search/?api=1&query=Times+Yufuin+Lake+Kinrin">Google Maps · Times</a></article>
-  <article class="parking-card"><span class="status warn">ไม่มีที่จอดเฉพาะถนนคนเดิน</span><h4>Yunotsubo Street / Floral Village</h4><p>ใช้ <b>NPC24H Yufuin Yunotsubo Kaido Parking</b> ใกล้ถนนคนเดิน หรือ <b>Yufuineki Parking</b> ข้างสถานี (142 ช่อง เดินต่อราว 10 นาที) ถนนแคบและคนเดินเยอะ ไม่ควรขับเข้าไปหาที่จอดเอง</p><a href="https://www.google.com/maps/search/?api=1&query=NPC24H+Yufuin+Yunotsubo+Kaido+Parking">Google Maps · NPC24H</a><a href="https://www.google.com/maps/search/?api=1&query=Yufuineki+Parking+Lot">Google Maps · Yufuineki</a></article>
- </div></div>
- <div class="parking-day"><h3>ที่จอดรถโรงแรม 4 แห่งในช่วงเช่ารถ</h3><div class="parking-grid">
-  <article class="parking-card"><h4>1) Cuore Nagasaki Ekimae · 6 ธ.ค.</h4><span class="status">มีลานพาร์ตเนอร์</span><p><b>Q-bic Nagasaki Station Parking</b> ราคาแขกโรงแรม ¥1,400/คืน ใช้ได้ 15:00–10:00; ลานเปิด 05:00–23:00; จำกัดความสูงไม่เกิน 2 ม. (นอกช่วงเวลาเปิดเข้า-ออกไม่ได้) ถ้าเต็มให้ขอ front desk แนะนำลานใกล้เคียง</p><a href="https://www.google.com/maps/search/?api=1&query=Q-bic+Nagasaki+Station+Parking">Google Maps · Q-bic</a><a href="https://www.hotel-cuore.com/images/parking.pdf">แผนที่/ราคาโรงแรม</a></article>
-  <article class="parking-card"><h4>2) Grids Premium Hotel Kumamoto · 7 ธ.ค.</h4><span class="status warn">มีที่จอดจำกัด 9 คัน</span><p>ลานในโรงแรม ¥2,000/คืน (15:00–11:00) มาก่อนได้ก่อน ไม่รับจองล่วงหน้า จำกัดสูง 1.8 ม. กว้าง 1.9 ม. ยาว 5 ม. หากเต็มใช้พาร์ตเนอร์: P1/P2/P4 ¥1,200/คืน หรือ P3 ¥1,800/คืนเมื่อใช้คูปองโรงแรม</p><a href="https://www.google.com/maps/search/?api=1&query=Grids+Premium+Hotel+Kumamoto">Google Maps · โรงแรม</a><a href="https://gridspremiumhotel-kumamoto.com/en/access/">ข้อมูลทางการ</a><a href="https://www.neoxone.co.jp/hotel/gridshotel-kumamoto/assets/images/access/partnership.pdf">แผนที่ลานสำรอง</a></article>
-  <article class="parking-card"><h4>3) Super Hotel Premier Aso Kumamoto Airport · 8 ธ.ค.</h4><span class="status">มีที่จอดฟรี</span><p>โรงแรมมีที่จอดรถฟรีในพื้นที่ เหมาะกับรถเช่า ให้ตรวจสอบช่องจอด/การรองรับรถกับ front desk เมื่อเข้าพัก</p><a href="https://www.google.com/maps/search/?api=1&query=Super+Hotel+Premier+Aso+Kumamoto+Airport">Google Maps · โรงแรม</a><a href="https://www.superhoteljapan.com/en/s-hotels/p_aso/">เว็บไซต์ทางการ</a></article>
-  <article class="parking-card"><h4>4) Super Hotel Beppu Ekimae · 9 ธ.ค.</h4><span class="status">มีลานโรงแรม/ลานพาร์ตเนอร์</span><p>มีลานจอดใกล้โรงแรม 2 จุดตามแผนที่ทางการ ราคา ¥500/คืน มาก่อนได้ก่อน ไม่รับจอง หลังจอดต้องแจ้งทะเบียนรถกับ front desk ภายใน 30 นาที และทางเข้ามีระบบเดินรถทางเดียว</p><a href="https://www.google.com/maps/search/?api=1&query=Super+Hotel+Beppu+Ekimae+Parking">Google Maps · Parking</a><a href="https://www.superhotel.co.jp/s_hotels/beppu/pdf/parking_map.pdf">แผนที่จอดรถโรงแรม</a></article>
- </div></div>
- <div class="panel" style="margin-top:22px"><h3>ข้อควรจำสำหรับรถเช่า Nissan Dayz</h3><p style="font-size:12px;color:var(--muted);margin:0">ลานจอดแบบเครื่องกลบางแห่งจำกัดความสูง 1.55–1.8 ม. ควรตรวจสอบป้ายจำกัดขนาดก่อนเข้าทุกครั้ง อย่าจอดริมถนนหรือใช้ลานส่วนบุคคลของร้านที่ไม่ได้ใช้บริการ และเก็บตั๋วจอด/คูปองโรงแรมไว้เพื่อรับส่วนลด</p></div>
- <div class="parking-sources">แหล่งข้อมูลหลัก: <a href="https://www.at-nagasaki.jp/spot/101">Glover Garden / ไม่มีที่จอด</a><a href="https://www.city.nagasaki.lg.jp/page/4443.html">Nagasaki municipal parking</a><a href="https://www.discover-nagasaki.com/en/featured-topics/access_mtinasa">Mt. Inasa parking</a><a href="https://www.hotel-cuore.com/en/access.html">Cuore parking</a><a href="https://gridspremiumhotel-kumamoto.com/en/access/">Grids parking</a><a href="https://www.superhoteljapan.com/en/s-hotels/p_aso/">Super Hotel Aso</a><a href="https://www.superhotel.co.jp/s_hotels/beppu/pdf/parking_map.pdf">Super Hotel Beppu parking map</a><a href="https://www.takachiho-kanko.info/sightseeing/18/">Takachiho Gorge parking</a><a href="https://amanoiwato-jinja.jp/en/pages/33/">Amanoiwato parking</a><a href="https://nanzoin.net/en/access/">Nanzoin parking</a><a href="https://www.crossroadfukuoka.jp/en/spot/12532">Munakata Taisha parking</a><a href="https://www.crossroadfukuoka.jp/en/spot/12373">Marine World parking</a><a href="https://www.crossroadfukuoka.jp/en/spot/12437">Momochi parking</a><a href="https://www.ohorikouen.jp/en/">Ohori Park parking (reference)</a></div>
-</div></section>
-
 <section class="section" id="scores"><div class="wrap">
  <div class="section-head"><div><div class="kicker">Worth the stop</div><h2>Places to remember</h2></div><p class="lead">คะแนนเป็นการประเมินความน่าสนใจสำหรับทริปนี้ เต็ม 10 ไม่ใช่คะแนนรีวิวจากผู้ใช้บริการ</p></div>
  <div class="scorelist" id="scoreslist"></div>
@@ -155,7 +182,7 @@
  <div class="section-head"><div><div class="kicker">Before you go</div><h2>Field notes</h2></div><p class="lead">รายละเอียดเล็ก ๆ ที่ช่วยให้ทริปขับรถช่วงต้นฤดูหนาวราบรื่นขึ้น</p></div>
  <div class="tipgrid">
   <article class="tip"><b>Layer for the highlands</b><p>Fukuoka อาจเย็นสบาย แต่ Aso และ Yufuin เช้าตรู่หนาวกว่ามาก เตรียมเสื้อชั้นในกันหนาว แจ็กเก็ต และถุงมือ</p></article>
-  <article class="tip"><b>Ferry · Shimabara → Kumamoto</b><p>เผื่อเวลาไปท่าเรือ ตรวจสอบเวลาเช็กอิน เงื่อนไขนำรถเช่าขึ้นเรือ และเอกสาร/ทะเบียนรถกับผู้ให้บริการก่อนวันเดินทาง</p></article>
+  <article class="tip"><b>Ocean Arrow · 13:50</b><p>เผื่อเวลาไปท่าเรือ ตรวจสอบเวลาเช็กอิน เงื่อนไขนำรถเช่าขึ้นเรือ และเอกสาร/ทะเบียนรถกับผู้ให้บริการก่อนวันเดินทาง</p></article>
   <article class="tip"><b>Takachiho boat</b><p>ควรจองล่วงหน้าและตรวจสอบสถานะเรือในวันจริง เพราะอาจงดให้บริการจากระดับน้ำหรือสภาพอากาศ</p></article>
   <article class="tip"><b>Aso road conditions</b><p>ตรวจสอบประกาศถนนและข้อจำกัดการเข้าปล่อง Nakadake ก่อนออกเดินทาง ระวังน้ำแข็งในช่วงเช้า</p></article>
   <article class="tip"><b>Nissan Dayz 660cc</b><p>รถ Kei Car ใช้ได้กับทริป 2 คนและสัมภาระ 2 ใบ แต่ควรขับนุ่มนวล เผื่อเวลาเมื่อขึ้นเขาและไม่เร่งแซง</p></article>
@@ -169,129 +196,374 @@
  </div><p class="disclaimer" style="color:#7d887f">ช่วงอุณหภูมิเป็นค่าประมาณเพื่อเตรียมเสื้อผ้าจากสภาพอากาศตามฤดูกาล ไม่ใช่พยากรณ์อากาศวันที่ 6–13 ธันวาคม 2026</p></div>
 </div></section>
 </main>
-<footer class="footer"><div class="wrap footerin"><div><div class="eyebrow">06—13 December 2026</div><h2>Take the scenic route.</h2><p>Fukuoka · Itoshima · Nagasaki · Shimabara · Kumamoto · Aso · Takachiho · Beppu · Yufuin · Munakata</p></div><div style="font-size:11px;color:#c0cfc3">A personal travel plan<br>Made for two travelers</div></div><div class="wrap disclaimer">ข้อมูลเวลาเดินทางเป็นกรอบวางแผน อาจเปลี่ยนตามการจราจร สภาพอากาศ เวลาเปิด–ปิด และการให้บริการจริง กรุณาตรวจสอบก่อนเดินทาง</div></footer>
+<footer class="footer"><div class="wrap footerin"><div><div class="eyebrow">06—13 December 2026</div><h2>Take the scenic route.</h2><p>Fukuoka · Itoshima · Nagasaki · Shimabara · Kumamoto · Aso · Takachiho · Beppu · Yufuin</p></div><div style="font-size:11px;color:#c0cfc3">A personal travel plan<br>Made for two travelers</div></div><div class="wrap disclaimer">ข้อมูลเวลาเดินทางเป็นกรอบวางแผน อาจเปลี่ยนตามการจราจร สภาพอากาศ เวลาเปิด–ปิด และการให้บริการจริง กรุณาตรวจสอบก่อนเดินทาง</div></footer>
 <div class="photo-modal" id="photoModal" role="dialog" aria-modal="true" aria-labelledby="photoTitle" aria-hidden="true">
  <div class="photo-dialog"><button class="photo-close" id="photoClose" aria-label="ปิด">×</button><img id="photoImage" src="" alt=""><div class="photo-info"><h3 id="photoTitle"></h3><p id="photoDescription"></p><p class="photo-credit" id="photoCredit">ภาพประกอบจากแหล่งภาพออนไลน์ · กรุณาตรวจสอบเครดิตและเงื่อนไขการใช้งานของภาพแต่ละรายการ</p></div></div>
 </div>
 <script>
 const days=[
-{n:"01",date:"SUN · 06 DEC",title:"Itoshima to Nagasaki",temp:"7–14°C",desc:"รับรถที่ Fukuoka Airport แวะ Sakurai Futamigaura และ Itoshima แล้วมุ่งหน้าเข้า Nagasaki ให้ถึง Glover Garden ราว 15:45 น. หากเดินทางล่าช้าหรือเที่ยวไม่ทัน ให้ย้าย Glover Garden ไปเช้าวันที่ 7",img:"https://resources.matcha-jp.com/resize/720x2000/2024/07/11-187553.webp",events:[
+{n:"01",date:"SUN · 06 DEC",title:"Itoshima to Nagasaki",temp:"7–14°C",desc:"รับรถที่ Fukuoka Airport แล้วแวะชายฝั่ง Itoshima ก่อนเดินทางเข้าพักที่ Nagasaki",img:"https://resources.matcha-jp.com/resize/720x2000/2024/07/11-187553.webp",events:[
 ["07:55","ถึง Fukuoka Airport","รับสัมภาระและผ่านขั้นตอนขาเข้า"],
 ["09:00","รับรถเช่า","Nissan Dayz ตามแผน · ตรวจสภาพรถและอุปกรณ์"],
 ["10:30–11:15","Sakurai Futamigaura","ชมเสาโทริอิริมทะเลและหินคู่ Meoto Iwa"],
-["11:15–12:00","เที่ยว Itoshima","แวะจุดชายฝั่ง/คาเฟ่ตามเวลาที่เหลือ ไม่เพิ่มจุดไกลเกินแผน"],
-["11:45–12:15","อาหารกลางวันแบบกระชับ","รับประทานระหว่างทางเพื่อรักษาเวลาเดินทาง"],
-["12:15–15:15","ขับรถ Itoshima → Glover Garden","เผื่อเวลาจราจรและจอดรถบริเวณ Minami-Yamate · เวลาถึงเป็นเป้าหมาย ไม่ใช่เวลารับประกัน"],
-["15:15–15:45","จอดรถและเดินไปทางเข้า Glover Garden","ใช้ Matsugaemachi No.2 Parking หรือที่จอดใกล้เคียงตามป้าย"],
-["15:45–17:15","Glover Garden · แผนหลัก","ชมบ้านตะวันตก สวน และวิวท่าเรือ · ปกติปิด 18:00 และรับเข้ารอบสุดท้ายก่อนปิด 20 นาที"],
-["17:30–18:00","Nagasaki Peace Park","แวะสวนสันติภาพช่วงเย็น · ใช้ Heiwa Park Parking หากยังเปิดรับรถ"],
-["18:00–19:00","อาหารเย็น / Nagasaki Chinatown","จัดตามเวลาจริงและระยะทาง"],
-["19:00–20:15","Mt. Inasa Observation Platform","วันอาทิตย์ช่วง 18:00–22:00 รถทั่วไปขึ้นลานจอดบนยอดเขาไม่ได้ ให้ใช้ Ropeway หรือจอดลานกลางเขาแล้วต่อรถขึ้น"],
-["20:30 เป็นต้นไป","Check-in Cuore Nagasaki Ekimae","กลับโรงแรมหลังเที่ยวเสร็จ จอด Q-bic Nagasaki Station Parking"]
-],food:["Itoshima seafood","Nagasaki Champon","Castella"],places:[["Sakurai Futamigaura",9],["Nagasaki Peace Park",9],["Glover Garden",9.5],["Mt. Inasa",9.5]],maps:"Itoshima City Futamigaura Parking Lot;Nagasaki Peace Park;Glover Garden;Nagasaki Ropeway Fuchi Shrine Station;Hotel Cuore Nagasaki Ekimae"},
-{n:"02",date:"MON · 07 DEC",title:"Nagasaki to Kumamoto",temp:"7–14°C",desc:"เที่ยว Dejima ก่อนเดินทางไป Shimabara เพื่อขึ้นเรือไป Kumamoto หาก Glover Garden ไม่ทันในวันที่ 6 ให้แวะช่วงเปิด 08:00 น. แล้วจัด Dejima ให้กระชับและออกจาก Nagasaki ไม่เกิน 10:15 น.",img:"https://cdn.japan-travel-note.com/images/00070/10.jpg",events:[
-["07:00–07:45","อาหารเช้า / Check-out","เตรียมสัมภาระและเช็กเอาต์"],
-["08:00–09:00","Glover Garden · แผนสำรองกรณีวันที่ 6 ไม่ทัน","เข้าช่วงเปิดสวน 08:00 น. · ถ้าเที่ยวครบแล้วให้ข้ามและออกเดินทางเร็วขึ้น"],
-["09:10–09:50","Dejima","ย่านประวัติศาสตร์การค้าระหว่างญี่ปุ่นกับชาวดัตช์ · ย่อเวลาเมื่อจำเป็นเพื่อไม่ให้พลาดเรือ"],
-["09:50–12:00","ขับรถไป Shimabara Port","เผื่อเวลาจราจรและมื้อกลางวัน · ตรวจเวลาตัดรับรถ/เช็กอินตามตั๋วเรือ"],
-["12:00–13:00","เตรียมขึ้นเรือ","ตรวจสอบเวลาเช็กอินและเอกสารรถเช่าตามใบจอง"],
-["13:50–14:40","Ocean Arrow · Shimabara → Kumamoto","เวลาเที่ยวเรือให้ยึดตามตั๋ว/ประกาศผู้ให้บริการล่าสุด"],
-["15:00–16:30","Kumamoto Castle","ใช้ Ninomaru Parking หรือ Sannomaru Parking · ตรวจเวลาปิดและรอบเข้าชม"],
-["17:00 เป็นต้นไป","Check-in Grids Premium Hotel Kumamoto","ที่จอดในโรงแรมมีจำกัด 9 คัน หากเต็มใช้ลานจอดพาร์ตเนอร์"]
-],food:["Nagasaki Kakuni Manju","Kumamoto Ramen","Basashi (เมนูท้องถิ่น)"],places:[["Glover Garden",9.5],["Dejima",8],["Kumamoto Castle",9.5]],maps:"Dejima Parking Lot Nagasaki;Shimabara Port;Kumamoto Port;Kumamoto Castle Ninomaru Parking Lot;Grids Premium Hotel Kumamoto"},
-{n:"03",date:"TUE · 08 DEC",title:"Kumamoto to Aso",temp:"0–10°C",desc:"ออกเดินทางสู่ที่ราบสูง Aso แวะจุดชมวิว Daikanbo, Kusasenri และบริเวณพิพิธภัณฑ์/ภูเขาไฟตามสถานะเปิดพื้นที่",img:"https://media-cdn.tripadvisor.com/media/attractions-splice-spp-674x446/0e/2c/30/df.jpg",events:[
+["11:15–12:00","เที่ยว Itoshima","แวะจุดชมวิวและถ่ายภาพตามเวลาที่เหลือ"],
+["12:00–12:45","อาหารกลางวัน","ลองอาหารทะเลหรือเมนูท้องถิ่น Itoshima"],
+["12:45–14:30","ขับรถไป Nagasaki","เผื่อเวลาจราจรและแวะพักระหว่างทาง"],
+["14:30–15:25","Nagasaki Peace Park","เดินชมสวนสันติภาพและอนุสาวรีย์แบบกระชับ"],
+["15:25–15:45","เดินทางไป Glover Garden","ขับไปจอดที่ Matsugaemachi หรือ Matsugaemachi No. 2 แล้วเดินต่อ"],
+["15:45–17:15","Glover Garden","แผนหลัก: เที่ยวสวนและบ้านพักตะวันตก ช่วงวันที่ 6 ธ.ค. เปิดกลางคืนตามฤดูกาลถึง 20:00 น. (รับเข้ารอบสุดท้าย 19:40 น.)"],
+["17:30–18:15","Check-in Cuore Nagasaki Ekimae","ฝากสัมภาระและพักก่อนออกไปช่วงค่ำ"],
+["19:00–20:30","Mt. Inasa Observation Platform","ชมวิวกลางคืน Nagasaki; วันอาทิตย์ 18:00–22:00 ห้ามรถทั่วไปเข้าลานยอดเขา ใช้ลานกลางทางและ Slope Car หรือจอดสถานี Ropeway"]
+],food:["Itoshima seafood","Nagasaki Champon","Castella"],places:[["Sakurai Futamigaura",9],["Nagasaki Peace Park",9],["Mt. Inasa",9.5]],maps:"Sakurai Futamigaura, Itoshima;Nagasaki Peace Park;Glover Garden;Mount Inasa, Nagasaki",mapStops:["Fukuoka Airport, Fukuoka, Japan", "Sakurai Futamigaura, Itoshima, Fukuoka, Japan", "Nagasaki Peace Park, Nagasaki, Japan", "Glover Garden, Nagasaki, Japan", "Cuore Nagasaki Ekimae, Nagasaki, Japan", "Mt. Inasa Observation Platform, Nagasaki, Japan"]},
+{n:"02",date:"MON · 07 DEC",title:"Nagasaki to Kumamoto",temp:"7–14°C",desc:"เที่ยว Dejima ช่วงเช้า เดินทางไป Shimabara แล้วข้ามทะเลด้วยเรือ Ocean Arrow รอบ 13:50",img:"https://cdn.japan-travel-note.com/images/00070/10.jpg",events:[
+["07:00–07:45","อาหารเช้าและ Check-out","เตรียมสัมภาระและออกจากโรงแรม"],
+["08:00–09:15","Glover Garden (แผนสำรอง)","ไปเฉพาะกรณีวันที่ 6 เข้าไม่ทัน; หากมาเที่ยววันนี้ให้ตัด Dejima หรือย่นเวลา เพื่อรักษาเวลาเดินทางไปท่าเรือ"],
+["09:15–10:00","Dejima (เฉพาะเมื่อมีเวลา)","หากใช้ Glover Garden เป็นแผนสำรอง ให้ข้าม Dejima เพื่อไม่เสี่ยงพลาดเรือ"],
+["10:00–12:00","เดินทางไป Shimabara Port","เผื่อเวลาจราจรและมื้อกลางวัน; ควรถึงท่าเรือตามเวลาที่ผู้ให้บริการกำหนด"],
+["12:00–13:00","เตรียมขึ้นเรือ","เช็กอินตามเงื่อนไขผู้ให้บริการ"],
+["13:50–14:40","Ocean Arrow Ferry","Shimabara → Kumamoto"],
+["15:00–16:30","Kumamoto Castle","เที่ยวปราสาทตามเวลาที่เหลือและเวลาเปิดจริง"],
+["17:00 เป็นต้นไป","Check-in และอาหารเย็น","พักในตัวเมือง Kumamoto"]
+],food:["Nagasaki Kakuni Manju","Kumamoto Ramen","Basashi (เมนูท้องถิ่น)"],places:[["Dejima",8],["Ocean Arrow",8.5],["Kumamoto Castle",9.5]],maps:"Glover Garden;Dejima, Nagasaki;Shimabara Port;Kumamoto Port;Kumamoto Castle",mapStops:["Cuore Nagasaki Ekimae, Nagasaki, Japan", "Glover Garden, Nagasaki, Japan", "Dejima, Nagasaki, Japan", "Shimabara Port, Shimabara, Nagasaki, Japan", "Ocean Arrow Ferry, Shimabara Port to Kumamoto Port, Japan", "Kumamoto Port, Kumamoto, Japan", "Kumamoto Castle, Kumamoto, Japan", "Hotel Premium Grids Kumamoto, Kumamoto, Japan"]},
+{n:"03",date:"TUE · 08 DEC",title:"Kumamoto to Aso",temp:"0–10°C",desc:"ออกเดินทางสู่ที่ราบสูง Aso ให้เวลากับจุดชมวิวและทุ่งหญ้าอย่างเต็มวัน",img:"https://media-cdn.tripadvisor.com/media/attractions-splice-spp-674x446/0e/2c/30/df.jpg",events:[
 ["07:30–08:30","อาหารเช้า / Check-out","เตรียมเสื้อกันหนาวสำหรับพื้นที่สูง"],
 ["08:30–10:00","เดินทางสู่ Aso","ขับตามสภาพถนนและอากาศ"],
-["10:00–11:00","Daikanbo Viewpoint","ชมวิวแอ่งภูเขาไฟ Aso · มีลานจอดรถฟรีบริเวณจุดชมวิว"],
+["10:00–11:00","Daikanbo Viewpoint","ชมวิวแอ่งภูเขาไฟ Aso"],
 ["11:00–12:00","เที่ยวบริเวณ Aso","เลือกจุดแวะตามสภาพอากาศ"],
 ["12:00–13:00","อาหารกลางวัน","ลอง Akaushi Don"],
-["13:00–14:30","Kusasenri","ทุ่งหญ้ากว้างและวิวภูเขาไฟ · จอดลานหลักแบบเสียค่าจอด"],
-["14:30–16:30","Aso Volcano Museum / Nakadake area","ใช้ลาน Kusasenri สำหรับพิพิธภัณฑ์ และลาน Aso Sanjo สำหรับบริเวณปากปล่องเมื่อเปิด"],
-["17:00","Check-in","Super Hotel Premier Aso Kumamoto Airport · มีที่จอดรถฟรีในโรงแรม"]
-],food:["Akaushi Don","Akaushi Steak","Aso milk soft cream"],places:[["Daikanbo",9.5],["Kusasenri",9.5],["Nakadake area",9],["Aso Volcano Museum",8.5]],maps:"Daikanbo Parking Lot;Kusasenri Parking Lot;Aso Sanjo Parking Lot;Super Hotel Premier Aso Kumamoto Airport"},
-{n:"04",date:"WED · 09 DEC",title:"Aso, Takachiho & Beppu",temp:"2–13°C",desc:"วันไฮไลต์ Takachiho: แวะ Amano Iwato และ Amanoyasukawara ก่อน Takachiho Shrine แล้วไปล่องเรือ Takachiho Gorge รอบ 16:00 ตามที่จองไว้ จากนั้นขับต่อ Beppu",img:"https://san-tatsu.jp/assets/uploads/2024/01/30204846/1706615316-b3464f9b5f0ff41c14379b2d7487c96d.jpg",events:[
-["07:00–08:00","อาหารเช้า / Check-out","ออกเช้าเพื่อเผื่อเวลาจอดรถและเดิน"],
-["08:00–10:00","ขับรถ Aso → Amano Iwato","ตรวจสอบสภาพถนน"],
-["10:00–11:00","Amano Iwato Shrine","ใช้ลานจอดรถของศาลเจ้า P1–P3"],
-["11:00–12:00","Amanoyasukawara","เดินจาก Nishi Hongu ไปตามทางศาลเจ้า · ห้ามจอดที่ร้าน Sakamoto Shoten"],
-["12:00–13:00","อาหารกลางวัน","รับประทานใน Takachiho"],
-["13:00–14:00","Takachiho Shrine","มีที่จอดรถฟรีประมาณ 100 คัน"],
-["14:00–15:30","เดินทาง/จอดรถ Takachiho Gorge","ใช้ลาน P1–P5 ตามป้ายและคำแนะนำเจ้าหน้าที่"],
-["16:00–16:30","Takachiho Gorge Boat","รอบเรือที่จองไว้ · ตรวจสอบประกาศหน้างานและเผื่อเวลาเช็กอิน"],
-["16:30–17:00","Takachiho Gorge Walk","ชมช่องเขาและน้ำตก Manai หากเวลาเอื้ออำนวย"],
-["17:00–20:00","ขับรถไป Beppu","เผื่อเวลาพักและสภาพถนน"],
-["20:00 เป็นต้นไป","Check-in Super Hotel Beppu Ekimae","ที่จอดรถโรงแรม/ลานพาร์ตเนอร์ 2 จุด รวม 99 ช่อง โดยมาก่อนได้ก่อน"]
-],food:["Miyazaki Chicken Nanban","Toriten","Bungo Beef"],places:[["Amano Iwato Shrine",9],["Amanoyasukawara",9.5],["Takachiho Shrine",8.5],["Takachiho Gorge",10],["Manai Waterfall",10]],maps:"Amanoiwato Shrine Parking;Takachiho Shrine Parking Lot;Takachiho Gorge No.1 Oshioi Parking Lot;Super Hotel Beppu Ekimae"},
-{n:"05",date:"THU · 10 DEC",title:"Beppu, Yufuin & Fukuoka",temp:"1–12°C",desc:"เก็บบรรยากาศ Beppu และ Yufuin ก่อนขับกลับ Fukuoka คืนรถเช่าที่สนามบินเวลา 19:00 แล้วเข้าพัก SMART PLACE iNN Hakata-Gion",img:"https://cdn.guinesstravel.com/gfx/images_viaggi/2026/3220-giappone-autentico-beppu-lago-umi-jigoku.webp",events:[
+["13:00–14:30","Kusasenri","ทุ่งหญ้ากว้างและวิวภูเขาไฟ"],
+["14:30–16:30","Aso Volcano Museum / Nakadake area","ขึ้นกับการเปิดพื้นที่และข้อจำกัดภูเขาไฟ"],
+["17:00","Check-in","Super Hotel Premier Aso Kumamoto Airport"]
+],food:["Akaushi Don","Akaushi Steak","Aso milk soft cream"],places:[["Daikanbo",9.5],["Kusasenri",9.5],["Nakadake area",9],["Aso Shrine",8]],maps:"Daikanbo Viewpoint;Kusasenri;Aso Volcano Museum;Aso Shrine",mapStops:["Hotel Premium Grids Kumamoto, Kumamoto, Japan", "Daikanbo Viewpoint, Aso, Kumamoto, Japan", "Kusasenri, Aso, Kumamoto, Japan", "Aso Volcano Museum, Aso, Kumamoto, Japan", "Super Hotel Premier Aso Kumamoto Airport, Kumamoto, Japan"]},
+{n:"04",date:"WED · 09 DEC",title:"Aso, Takachiho & Beppu",temp:"2–13°C",desc:"วันไฮไลต์ของทริป เที่ยว Takachiho Gorge ล่องเรือ แวะ Takachiho Shrine และ Amano Iwato Shrine พร้อมเดินไปถ้ำ Amano Yasukawara ก่อนเดินทางเข้า Beppu",img:"https://san-tatsu.jp/assets/uploads/2024/01/30204846/1706615316-b3464f9b5f0ff41c14379b2d7487c96d.jpg",events:[
+["07:00–08:00","อาหารเช้า / Check-out","ออกเช้าจาก Aso เพื่อให้มีเวลาเที่ยว Takachiho"],
+["08:00–10:00","ขับรถ Aso → Takachiho","เผื่อเวลาตามสภาพถนนและอากาศ"],
+["10:00–12:00","Takachiho Gorge & boat","เดินชมช่องเขาและล่องเรือชม Manai Waterfall หากเปิดให้บริการ"],
+["12:00–13:00","อาหารกลางวัน","แนะนำ Chicken Nanban หรืออาหารท้องถิ่น Takachiho"],
+["13:00–13:45","Takachiho Shrine","เดินชมศาลเจ้าและป่าโดยรอบ"],
+["13:45–14:00","ขับรถไป Amano Iwato","ระยะทางจากตัวเมือง Takachiho ประมาณ 8–10 กม. ใช้เวลาราว 15–20 นาที"],
+["14:00–15:30","Amano Iwato Shrine & Amano Yasukawara","ชมศาลเจ้าฝั่งตะวันตก แล้วเดินเลียบแม่น้ำประมาณ 10 นาทีไปถ้ำ Amano Yasukawara เผื่อเวลาเดินกลับ",["Amano Iwato Shrine","Amano Yasukawara"]],
+["15:30–18:00","ขับรถ Takachiho → Beppu","ระยะทางประมาณ 95–100 กม. ใช้เวลาราว 2 ชม. 30 นาทีตามข้อมูลสมาคมท่องเที่ยว Takachiho เผื่อพักและสภาพถนน"],
+["18:00 เป็นต้นไป","Check-in และพักผ่อน","Super Hotel Beppu Ekimae"]
+],food:["Miyazaki Chicken Nanban","Takachiho beef","Toriten","Bungo Beef"],places:[["Takachiho Gorge",10],["Manai Waterfall",10],["Takachiho Shrine",8.5],["Amano Iwato Shrine",9.5],["Amano Yasukawara",9.5],["Beppu",8.5]],maps:"Takachiho Gorge;Takachiho Shrine;Amano Iwato Shrine;Amano Yasukawara;Super Hotel Beppu Ekimae",mapStops:["Super Hotel Premier Aso Kumamoto Airport, Kumamoto, Japan","Takachiho Gorge, Takachiho, Miyazaki, Japan","Takachiho Shrine, Takachiho, Miyazaki, Japan","Amano Iwato Shrine West Main Shrine, Takachiho, Miyazaki, Japan","Amano Yasukawara, Takachiho, Miyazaki, Japan","Super Hotel Beppu Ekimae, Beppu, Oita, Japan"]},
+{n:"05",date:"THU · 10 DEC",title:"Beppu, Yufuin & Fukuoka",temp:"1–12°C",desc:"เก็บบรรยากาศ Beppu และ Yufuin ก่อนขับกลับ Fukuoka คืนรถที่สนามบินเวลา 19:00",img:"https://cdn.guinesstravel.com/gfx/images_viaggi/2026/3220-giappone-autentico-beppu-lago-umi-jigoku.webp",events:[
 ["07:30–08:30","อาหารเช้า / Check-out","เตรียมสัมภาระให้พร้อม"],
-["08:30–10:00","Beppu / Umi Jigoku","เลือกเที่ยวบ่อนรกที่สนใจ · มีที่จอดรถฟรีตามจุด Jigoku"],
+["08:30–10:00","Beppu / Jigoku Meguri","เลือกบ่อที่สนใจ เช่น Umi Jigoku และ Chinoike Jigoku",["Umi Jigoku","Chinoike Jigoku","Steam Vents"]],
 ["10:00–11:00","เดินทางไป Yufuin","ขับรถตามสภาพอากาศ"],
-["11:00–12:00","Kinrin Lake","จอดลานเสียเงินใกล้ทะเลสาบ"],
+["11:00–12:00","Kinrin Lake","เดินชมทะเลสาบ"],
 ["12:00–13:00","อาหารกลางวัน","ลอง Bungo Beef"],
-["13:00–15:30","Yunotsubo Street / Floral Village","เดินเล่น ชิมขนมและซื้อของ · ใช้ลานจอดรถเสียเงินใกล้ถนนคนเดิน"],
+["13:00–14:15","Yunotsubo Street","เดินเล่น ชิมขนม คาเฟ่ และเลือกซื้อของฝาก"],
+["14:15–15:30","Floral Village","แวะชมย่านร้านค้าธีมหมู่บ้านอังกฤษและถ่ายภาพ"],
 ["15:30–18:30","ขับรถกลับ Fukuoka Airport","เผื่อจราจร เติมน้ำมันก่อนคืนรถ"],
-["19:00","คืนรถเช่า","Fukuoka Airport"],
-["19:30 เป็นต้นไป","Check-in SMART PLACE iNN Hakata-Gion","คืนรถเช่าที่สนามบินแล้ว · เดินทางเข้าโรงแรมด้วยขนส่งสาธารณะ ไม่ต้องหาที่จอดรถ"]
-],food:["Toriten","Bungo Beef","Yufuin Pudding"],places:[["Umi Jigoku",8.5],["Kinrin Lake",9],["Yunotsubo Street",8.5],["Floral Village",8]],maps:"Umi Jigoku Parking Lot;Seiwa Park Kinrinko;NPC24H Yufuin Yunotsubo Kaido Parking;Fukuoka Airport;Hakata Gion Parking Lot"},
-{n:"06",date:"FRI · 11 DEC",title:"Nanzoin, Munakata & Miyajidake",temp:"6–14°C",desc:"วันเที่ยวด้วยรถไฟและรถบัส ไม่ใช้รถเช่า: Nanzoin → Munakata Taisha Hetsugu → Miyajidake Shrine แล้วกลับ Hakata",img:"https://cdn.jeepe.jp/uploads/public_image/image/1584/normal_40eb85c6-499f-4aed-a3d6-0f8dbe52fd98.jpg",events:[
-["08:00–09:00","เดินทางจาก Hakata ไป Kido-Nanzoin-mae","JR Fukuhoku Yutaka Line / Sasaguri Line"],
-["09:00–10:15","Nanzoin Temple","มีลานจอดฟรี 3 จุดสำหรับผู้ขับรถ แต่แผนนี้ใช้รถไฟ"],
-["10:15–11:30","เดินทางกลับ Hakata และต่อ JR ไป Togo","เผื่อเวลารอขบวนรถ"],
-["11:30–12:00","Togo → Munakata Taisha-mae","ใช้ Fureai Bus Genkai G01 · ตรวจรอบรถล่วงหน้า"],
-["12:00–13:30","Munakata Taisha Hetsugu","ศาลเจ้าและ Shinpokan · เดินทางด้วย JR และ Fureai Bus"],
-["13:30–14:30","กลับ Togo และต่อ JR ไป Fukuma","เผื่อเวลารอรถบัส"],
-["14:30–15:15","Fukuma → Miyajidake Shrine","ใช้ Nishitetsu Bus สาย 1-1 / 1-2"],
-["15:15–17:30","Miyajidake Shrine","ชมศาลเจ้าและวิว Path of Light · เดินทางด้วยรถบัสจาก Fukuma Station"],
-["17:30–19:00","กลับ Hakata","รถบัสไป Fukuma และ JR กลับ Hakata"],
-["18:00 เป็นต้นไป","อาหารเย็น / พักผ่อน","กลับโรงแรม SMART PLACE iNN Hakata-Gion"]
-],food:["Hakata Ramen","Motsunabe","Amaou strawberry"],places:[["Nanzoin",9],["Munakata Taisha Hetsugu",9.5],["Miyajidake Shrine",9]],maps:"Kido-Nanzoin-mae Station;Munakata Taisha Hetsugu;Miyajidake Shrine;Hakata Station"},
-{n:"07",date:"SAT · 12 DEC",title:"Marine World, Momochi & Shopping",temp:"6–14°C",desc:"ช่วงเช้าเที่ยว Marine World Uminonakamichi ต่อด้วย Momochi Seaside Park ช่วงเที่ยง/บ่าย แล้วช้อปปิ้งต่อจนค่ำ เดินทางด้วยรถไฟและรถบัส ไม่มีรถเช่า",img:"https://commons.wikimedia.org/wiki/Special:FilePath/Tenjin%20Nishi-dori%20Street%2020150604.JPG?width=1600",events:[
-["10:00–12:30","Marine World Uminonakamichi","เที่ยวพิพิธภัณฑ์สัตว์น้ำ · ตรวจเวลาเปิดและรอบโชว์ก่อนเดินทาง"],
-["12:30–13:30","เดินทางไป Momochi / อาหารกลางวัน","ใช้ JR และรถบัส/รถไฟใต้ดินตามเส้นทางที่สะดวก"],
-["13:30–15:30","Momochi Seaside Park","เดินเล่นริมทะเลและ Marizon · ถ่ายภาพ Fukuoka Tower"],
-["15:30–18:00","Tenjin / Tenjin Underground Mall","ช้อปปิ้งแฟชั่น เครื่องสำอาง และสินค้าไลฟ์สไตล์"],
-["18:00–20:00","Canal City Hakata / Hakata","ช้อปปิ้งต่อและรับประทานอาหารเย็น"],
-["20:00 เป็นต้นไป","กลับโรงแรม","จัดกระเป๋าเตรียมเดินทางกลับ"]
-],food:["Hakata Ramen","Mentaiko","Amaou strawberry desserts"],places:[["Marine World Uminonakamichi",9],["Momochi Seaside Park",9],["Tenjin Underground Mall",9],["Canal City Hakata",8.5]],maps:"Marine World Uminonakamichi;Momochi Seaside Park;Tenjin Underground Mall;Canal City Hakata"},
+["19:00","คืนรถเช่า","Fukuoka Airport"]
+],food:["Toriten","Bungo Beef","Yufuin Pudding"],places:[["Umi Jigoku",8.5],["Kinrin Lake",9],["Yunotsubo Street",8.5],["Floral Village",8]],maps:"Umi Jigoku;Kinrin Lake;Yunotsubo Street;Fukuoka Airport",mapStops:["Super Hotel Beppu Ekimae, Beppu, Oita, Japan", "Umi Jigoku, Beppu, Oita, Japan", "Chinoike Jigoku, Beppu, Oita, Japan", "Kinrin Lake, Yufuin, Oita, Japan", "Yunotsubo Kaido, Yufuin, Oita, Japan", "Yufuin Floral Village, Yufuin, Oita, Japan", "Fukuoka Airport, Fukuoka, Japan"]},
+{n:"06",date:"FRI · 11 DEC",title:"Nanzoin, Munakata Taisha & Miyajidake",temp:"6–14°C",desc:"วันเที่ยวแบบไม่ใช้รถยนต์ เริ่มจากวัด Nanzoin ต่อ JR ไปเยือนศาลเจ้า Munakata Taisha Hetsugu ซึ่งเป็นส่วนหนึ่งของมรดกโลก ก่อนกลับมาปิดท้ายที่ Miyajidake Shrine ช่วงเย็น",img:"https://upload.wikimedia.org/wikipedia/commons/1/15/Munakata-taisha%2C_shaden.JPG",events:[
+["08:00–08:30","เดินทางจากโรงแรมไป Hakata Station","เดินจาก SMART PLACE iNN Hakata-Gion ไปสถานี Hakata หรือใช้ Subway จาก Gion 1 สถานี"],
+["08:30–09:00","JR ไป Nanzoin","ขึ้น JR Fukuhoku Yutaka Line (Sasaguri Line) จาก Hakata ไป Kido-Nanzoin-mae ประมาณ 20 นาที แล้วเดินต่อประมาณ 3 นาที"],
+["09:00–10:45","Nanzoin Temple","ชมพระพุทธไสยาสน์ทองสัมฤทธิ์และบริเวณวัด",["Nanzoin"]],
+["10:45–11:30","กลับ Hakata","นั่ง JR จาก Kido-Nanzoin-mae กลับ Hakata"],
+["11:30–12:15","อาหารกลางวันที่ Hakata","รับประทานอาหารใกล้สถานี Hakata และเตรียมต่อ JR ไป Togo Station"],
+["12:15–12:55","JR ไป Togo Station","ขึ้น JR Kagoshima Main Line สาย Rapid หรือ Local จาก Hakata ไปลง Togo Station (快速ประมาณ 35 นาที; เวลาเดินทางขึ้นกับขบวน)"],
+["12:55–13:15","รถบัสไป Munakata Taisha","ออกทาง Munakata Taisha Exit ของ Togo Station แล้วขึ้น Fureai Bus Genkai Line BRT สาย G01 ฝั่งมุ่งหน้า Akama Station ลงป้าย Munakata Taisha-mae ใช้เวลาประมาณ 15 นาที; ตารางมีรอบไม่ถี่ ควรเช็กรอบ 13:22 และยืนยันเวลาเดินรถล่าสุดก่อนออกเดินทาง (เปิดดูวิธีเดินทางและตาราง BRT G01 จากลิงก์ทางการใน README.md)"],
+["13:15–14:30","Munakata Taisha Hetsugu","เดินชมศาลเจ้าหลัก เสาโทริอิ อาคารสักการะ และบริเวณป่าอันสงบ เป็นส่วนหนึ่งของแหล่งมรดกโลก Sacred Island of Okinoshima and Associated Sites in the Munakata Region; หากมีเวลาอาจแวะ Shinpokan Museum (เปิด 09:00–16:30 รับเข้ารอบสุดท้าย 16:00 มีค่าเข้าชม)",["Munakata Taisha Hetsugu"]],
+["14:30–15:00","กลับ Togo Station และต่อ JR ไป Fukuma","ขึ้น Fureai Bus Genkai Line BRT สาย G01 ฝั่งมุ่งหน้า Togo Station กลับไปลง Togo แล้วต่อ JR Kagoshima Main Line ไป Fukuma Station 1 สถานี; รอบรถมีจำกัด ให้ตรวจรอบขากลับก่อนเริ่มเที่ยว หากต่อรถไม่ทันควรเผื่อแท็กซี่"],
+["15:00–15:30","รถบัสไป Miyajidake Shrine","จาก Fukuma Station (Miyaji Exit) ขึ้น Nishitetsu Bus สาย 1-1 หรือ 1-2 มุ่งหน้า Tsuyazaki แล้วลงป้าย Miyajidake-jinja-mae เดินต่อประมาณ 3 นาที; ตรวจรอบรถให้สัมพันธ์กับ BRT ขากลับ หากเวลารอไม่ลงตัวสามารถใช้แท็กซี่จาก Fukuma Station"],
+["15:30–17:30","Miyajidake Shrine","ชมเชือกชิเมนาวะขนาดใหญ่และบันไดทางเข้าที่ทอดแนวไปทางทะเล รอชมแสงเย็นและพระอาทิตย์ตกประมาณ 17:10 น. (เดือนธันวาคมไม่ใช่ช่วง Path of Light ซึ่งมักเกิดราวเดือนกุมภาพันธ์และตุลาคม)",["Miyajidake Shrine"]],
+["17:30–18:15","กลับ Fukuoka","ขึ้น Nishitetsu Bus จากป้าย Miyajidake-jinja-mae กลับ Fukuma Station แล้วต่อ JR Kagoshima Main Line กลับ Hakata; ตรวจสอบรอบรถขากลับล่วงหน้า โดยเฉพาะรถหลังพระอาทิตย์ตก"],
+["18:30 เป็นต้นไป","อาหารเย็น","กลับย่าน Hakata / Gion รับประทาน Hakata ramen หรือ Motsunabe"]
+],food:["Hakata Udon","Motsunabe","Fukutsu seafood"],places:[["Nanzoin",9],["Munakata Taisha Hetsugu",9.5],["Miyajidake Shrine",9.5]],maps:"Nanzoin Temple;Munakata Taisha Hetsugu;Miyajidake Shrine",mapStops:["SMART PLACE iNN Hakata-Gion, Fukuoka, Japan","Hakata Station, Fukuoka, Japan","Kido-Nanzoin-mae Station, Sasaguri, Fukuoka, Japan","Nanzoin Temple, Sasaguri, Fukuoka, Japan","Hakata Station, Fukuoka, Japan","Togo Station, Munakata, Fukuoka, Japan","Munakata Taisha-mae Bus Stop, Munakata, Fukuoka, Japan","Munakata Taisha Hetsugu, 2331 Tashima, Munakata, Fukuoka, Japan","Togo Station, Munakata, Fukuoka, Japan","Fukuma Station, Fukutsu, Fukuoka, Japan","Miyajidake-jinja-mae Bus Stop, Fukutsu, Fukuoka, Japan","Miyajidake Shrine, Fukutsu, Fukuoka, Japan","Fukuma Station, Fukutsu, Fukuoka, Japan","Hakata Station, Fukuoka, Japan"]},
+{n:"07",date:"SAT · 12 DEC",title:"Marine World, Momochi & Shopping",temp:"6–14°C",desc:"วันสุดท้ายเต็มวันในฟุกุโอกะโดยไม่ใช้รถยนต์: นั่ง JR ไป Marine World ตอนเช้า ต่อรถไฟและรถบัสไป Momochi ช่วงเที่ยง แล้วช้อปปิ้งในเมืองช่วงบ่ายถึงค่ำ",img:"https://commons.wikimedia.org/wiki/Special:FilePath/Seaside%20Momochi%20Seaside%20Park%20Fukuoka%20Tower%20and%20Marizon%20at%20sunset%20Sawara-ku%20Fukuoka%2020240116.jpg?width=1600",events:[
+["08:30–09:30","เดินทางไป Marine World","เดินไป Hakata Station แล้วขึ้น JR Kagoshima Main Line ไป Kashii Station (ประมาณ 11 นาที) เปลี่ยนเป็น JR Kashii Line ไป Uminonakamichi Station (ประมาณ 20 นาที) จากนั้นเดิน 5 นาที"],
+["10:00–12:00","Marine World Uminonakamichi","เปิดช่วงฤดูหนาวโดยทั่วไป 10:00–17:00 ชม.อควาเรียมและรอบโชว์ ตรวจสอบตารางโชว์ของวันที่ไป"],
+["12:00–13:00","เดินทางกลับ Hakata","JR Kashii Line จาก Uminonakamichi ไป Kashii แล้วต่อ JR Kagoshima Main Line กลับ Hakata"],
+["13:00–13:40","รถบัสไป Momochi","ขึ้น Nishitetsu Bus จาก Hakata Bus Terminal ไปลง Fukuoka Tower South Exit ใช้เวลาประมาณ 30 นาที รวมเวลาเดินและรอรถ"],
+["13:40–14:30","อาหารกลางวัน Momochi / Marizon","รับประทานอาหารและเดินเล่นริมทะเล"],
+["14:30–15:30","Momochi Seaside Park / Marizon","เดินเล่นชายหาด ถ่ายภาพวิวอ่าวและอาคาร Marizon"],
+["15:30–16:30","Fukuoka Tower","ขึ้นจุดชมวิวหากคิวและเวลาเอื้ออำนวย"],
+["16:30–17:00","เดินทางเข้า Tenjin","รถบัสจากป้าย Fukuoka Tower South Exit ไป Tenjin หรือเดินทางผ่าน Nishijin"],
+["17:00–18:30","Tenjin / Underground Mall","ช้อปปิ้งแฟชั่น เครื่องสำอาง และสินค้าไลฟ์สไตล์"],
+["18:30–19:30","Canal City Hakata","นั่งรถบัสหรือ Subway กลับย่าน Hakata แวะ Canal City และรับประทานอาหารเย็น"],
+["19:30–20:00","Hakata Station / AMU Plaza","ซื้อของฝากและกลับโรงแรม"]
+],food:["Hakata Ramen","Gyoza","Mentaiko","Amaou strawberry desserts"],places:[["Marine World Uminonakamichi",9],["Momochi Seaside Park",9],["Fukuoka Tower",9],["Tenjin",9],["Canal City Hakata",8.5]],maps:"Marine World Uminonakamichi;Seaside Momochi Park;Fukuoka Tower;Tenjin Underground Mall;Canal City Hakata;AMU Plaza Hakata",mapStops:["SMART PLACE iNN Hakata-Gion, Fukuoka, Japan","Hakata Station, Fukuoka, Japan","Kashii Station, Fukuoka, Japan","Uminonakamichi Station, Fukuoka, Japan","Marine World Uminonakamichi, Fukuoka, Japan","Kashii Station, Fukuoka, Japan","Hakata Station, Fukuoka, Japan","Fukuoka Tower South Exit Bus Stop, Fukuoka, Japan","Seaside Momochi Beach Park, Fukuoka, Japan","Fukuoka Tower, Fukuoka, Japan","Tenjin Underground Shopping Mall, Fukuoka, Japan","Canal City Hakata, Fukuoka, Japan","JR Hakata City AMU Plaza, Fukuoka, Japan"]},
 {n:"08",date:"SUN · 13 DEC",title:"The journey home",temp:"6–14°C",desc:"เดินทางไปสนามบิน Fukuoka สำหรับเที่ยวบินออกเวลา 08:55",img:"https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1100&q=80",events:[
 ["05:30–06:00","Check-out","ตรวจเอกสารและสัมภาระ"],
 ["06:00–06:30","เดินทางไปสนามบิน","ตรวจสอบวิธีเดินทางช่วงเช้ามืด"],
 ["06:30–07:30","Check-in / โหลดกระเป๋า","เผื่อเวลาตรวจความปลอดภัย"],
 ["08:55","Flight departure","เดินทางกลับประเทศไทย"]
-],food:["อาหารเช้าที่สนามบิน หากมีเวลา"],places:[],maps:"Fukuoka Airport"}
+],food:["อาหารเช้าที่สนามบิน หากมีเวลา"],places:[],maps:"Fukuoka Airport",mapStops:["SMART PLACE iNN Hakata-Gion, Fukuoka, Japan", "Fukuoka Airport, Fukuoka, Japan"]}
 ];
+
+const parkingByDay={
+"01":[
+["Sakurai Futamigaura","มีลานจอดรถเทศบาล Itoshima Municipal Futamigaura Car Park ประมาณ 47 ช่อง ค่าจอดประมาณ ¥300/ชั่วโมง เปิด 24 ชั่วโมง","https://www.google.com/maps/search/?api=1&query=Itoshima+Municipal+Futamigaura+Car+Park"],
+["Nagasaki Peace Park","มีลานจอดรถเทศบาล Peace Park Parking: 88 ช่อง (48 ช่องบนดิน + 40 ช่องใต้ดิน); ประมาณ ¥260 ชั่วโมงแรก, ¥380 ถึง 1 ชม. 30 นาที, ¥510 ถึง 2 ชม. และเพดานกลางวัน ¥620 ตามเงื่อนไข","https://www.google.com/maps/search/?api=1&query=Nagasaki+Peace+Park+Parking"],
+["Glover Garden","ไม่มีที่จอดรถของสวน แนะนำ Matsugaemachi Municipal Parking หรือ Matsugaemachi No. 2 Parking; เป็นลานเสียค่าจอดและเดินต่อไปทางเข้าสวน","https://www.google.com/maps/search/?api=1&query=Matsugaemachi+No.2+Parking+Nagasaki"],
+["Mt. Inasa Observation Platform","ข้อจำกัดสำคัญ: วันอาทิตย์ 18:00–22:00 รถทั่วไปเข้าลานยอดเขาไม่ได้ แนะนำจอดฟรีที่ Inasayama Midway Parking แล้วต่อ Slope Car หรือจอดลาน Ropeway Fuchi-jinja Station แล้วขึ้น Ropeway","https://www.google.com/maps/search/?api=1&query=Inasayama+Midway+Parking"]
+],
+"02":[
+["Dejima","ไม่มีลานจอดรถของ Dejima สำหรับผู้เข้าชมทั่วไป แนะนำลานเสียค่าจอดใกล้เคียง เช่น Prefectural Tokiwa Parking หรือ Crane Harbor Nagasaki Building Parking","https://www.google.com/maps/search/?api=1&query=Prefectural+Tokiwa+Parking+Nagasaki"],
+["Shimabara Port","ใช้ลานจอดรถบริเวณ Shimabara Port ตามป้ายและคำแนะนำเจ้าหน้าที่ท่าเรือ; ตรวจสอบพื้นที่จอดและเงื่อนไขสำหรับรถเช่าก่อนเข้าคิวเรือ","https://www.google.com/maps/search/?api=1&query=Shimabara+Port+Parking"],
+["Kumamoto Castle","มีลานจอดรถทางการ แนะนำ Ninomaru Parking: 210 ช่อง เปิด 08:00–18:30 (ก.ย.–มิ.ย.; เข้าสุดท้าย 17:30); ¥400 สำหรับ 2 ชม.แรก และ ¥200/ชม.ถัดไป; สำรอง Sannomaru 1/2 หรือ Sakuranobaba Josaien Parking","https://www.google.com/maps/search/?api=1&query=Kumamoto+Castle+Ninomaru+Parking"]
+],
+"03":[
+["Daikanbo Viewpoint","มีลานจอดรถฟรีบริเวณจุดชมวิว","https://www.google.com/maps/search/?api=1&query=Daikanbo+Parking+Aso"],
+["Kusasenri / Aso Volcano Museum","มีลานจอดรถ Kusasenri 225 ช่อง ค่าจอดรถยนต์ ¥500; ใช้พื้นที่จอดร่วมสำหรับ Kusasenri และ Aso Volcano Museum","https://www.google.com/maps/search/?api=1&query=Kusasenri+Parking"],
+["Nakadake area","ใช้ลานจอดรถบนเขา/บริเวณ Aso Sanjo ตามสถานะเปิดพื้นที่ในวันเดินทาง; ตรวจสอบประกาศภูเขาไฟก่อนขึ้น และอาจมีค่าทางขึ้นถนนแยกต่างหาก","https://www.google.com/maps/search/?api=1&query=Aso+Sanjo+Parking"]
+],
+"04":[
+["Takachiho Gorge","มีลานจอดหลายจุด: P1 Oshi-o-i ¥1,000; P2 Araragi ¥1,000; P3 Ohashi ¥800; P4 Oshikata ¥500 (P3/P4 ฟรี 60 นาทีแรก); เลือกตามความใกล้และที่ว่าง","https://www.google.com/maps/search/?api=1&query=Takachiho+Gorge+Parking+P1"],
+["Takachiho Shrine","มีที่จอดรถฟรีประมาณ 100 คัน","https://www.google.com/maps/search/?api=1&query=Takachiho+Shrine+Parking"],
+["Amano Iwato Shrine & Amano Yasukawara","ใช้ลานจอดของศาลเจ้า Amanoiwato Parking 1, 2 หรือ 3 แล้วเดินไป Amano Yasukawara ตามทางเดินที่ศาลเจ้ากำหนด; ห้ามจอดที่ร้าน Sakamoto Shoten หรือไหล่ทาง","https://www.google.com/maps/search/?api=1&query=Amanoiwato+Shrine+Parking"]
+],
+"05":[
+["Umi Jigoku / Chinoike Jigoku","มีที่จอดรถฟรีที่แต่ละบ่อนรก รวมทั้ง Umi Jigoku และ Chinoike Jigoku; ใช้ลานของแต่ละสถานที่","https://www.google.com/maps/search/?api=1&query=Umi+Jigoku+Parking"],
+["Kinrin Lake","มีลานจอดรถเสียค่าจอดใกล้ทะเลสาบ เช่น Kinrinko Iriguchi-mae Car Park หรือ Times Yufuin Kinrinko; ที่จอดติดทะเลสาบมีจำกัด","https://www.google.com/maps/search/?api=1&query=Kinrinko+Iriguchi+mae+Car+Park"],
+["Yunotsubo Street / Floral Village","ไม่มีที่จอดรถสาธารณะฟรีริมถนน แนะนำจอดลานเสียค่าจอดในตัว Yufuin เช่น NPC Yufuin Yunotsubo Kaido Parking หรือ JR Yufuin Station Parking แล้วเดินเที่ยว","https://www.google.com/maps/search/?api=1&query=NPC+Yufuin+Yunotsubo+Kaido+Parking"]
+]
+};
+
 const attractionPhotos={
- "Sakurai Futamigaura":{img:"https://a.cdn-hotels.com/gdcs/production141/d703/10bd1616-d0b7-4730-9e8a-daff2003041c.jpg",desc:"ประตูโทริอิสีขาวริมทะเลและหินคู่ Meoto Iwa สัญลักษณ์ของ Itoshima."},
- "Glover Garden":{img:"https://www.at-nagasaki.jp/storage/special_feature_paragraph_contents/228/responsive_images/Vi1M12fVqAbAvZ566J8J4M5sZsfwxRtkMjhokRXQ__1400_933.jpg",desc:"สวนประวัติศาสตร์บนเนินเขา Minami-Yamate รวมบ้านพักชาวตะวันตกยุคเมจิและวิวท่าเรือ Nagasaki."},
+ "Glover Garden":{img:"https://resources.matcha-jp.com/resize/720x2000/2024/07/11-187553.webp",desc:"สวน Glover Garden และบ้านพักชาวตะวันตกในย่าน Minamiyamate มองเห็นท่าเรือนางาซากิ; วันที่ 6 ธันวาคม 2026 มีเวลาเปิดกลางคืนตามฤดูกาลถึง 20:00 น."},
+  "Sakurai Futamigaura":{img:"https://a.cdn-hotels.com/gdcs/production141/d703/10bd1616-d0b7-4730-9e8a-daff2003041c.jpg",desc:"ประตูโทริอิสีขาวริมทะเลและหินคู่ Meoto Iwa สัญลักษณ์ของ Itoshima."},
  "Nagasaki Peace Park":{img:"https://skyticket.jp/guide/wp-content/uploads/pixta_13396991_M-e1562812206234.jpg?imwidth=1200",desc:"สวนสันติภาพ Nagasaki และอนุสรณ์สถานเพื่อรำลึกถึงผู้เสียชีวิตจากเหตุการณ์ระเบิดปรมาณู."},
  "Dejima":{img:"https://www.at-nagasaki.jp/storage/special_feature_paragraph_contents/228/responsive_images/Vi1M12fVqAbAvZ566J8J4M5sZsfwxRtkMjhokRXQ__1400_933.jpg",desc:"อาคารพ่อค้าไม้แบบดั้งเดิมบนเกาะ Dejima ซึ่งเคยเป็นศูนย์กลางการค้าระหว่างญี่ปุ่นกับชาวดัตช์."},
  "Kumamoto Castle":{img:"https://media-cdn.tripadvisor.com/media/attractions-splice-spp-674x446/0e/2c/30/df.jpg",desc:"ปราสาทคุมาโมโตะ หนึ่งในปราสาทสำคัญของญี่ปุ่น โดดเด่นด้วยกำแพงหินและตัวปราสาทสีดำ."},
  "Takachiho Gorge":{img:"https://assets.sparkle.travel/place/takachiho-kyoo-manai-no-taki/gb6ce4/large.jpg",desc:"ช่องเขาทาคาจิโฮะที่มีหน้าผาหินสูงและน้ำตก Manai สามารถชมได้จากทางเดินหรือเรือพายเมื่อเปิดให้บริการ."},
  "Manai Waterfall":{img:"https://assets.sparkle.travel/place/takachiho-kyoo-manai-no-taki/gb6ce4/large.jpg",desc:"น้ำตก Manai ไหลลงสู่แม่น้ำสีเขียวมรกตภายในช่องเขา Takachiho."},
+ "Takachiho Shrine":{img:"https://upload.wikimedia.org/wikipedia/commons/b/b8/Takachiho-jinja%2C_Hai-den_and_Hon-den_01.jpg",desc:"ศาลเจ้า Takachiho Shrine ท่ามกลางป่าสนเก่าแก่ มีชื่อเสียงเรื่องเสาคู่แต่งงานและการแสดง Yokagura."},
+ "Tsuyazaki Sengen":{img:"https://commons.wikimedia.org/wiki/Special:FilePath/Tsuyazaki-sengen%2001.jpg?width=1400",desc:"ย่านบ้านพ่อค้าเก่า Tsuyazaki Sengen ในเมือง Fukutsu ซึ่งเคยรุ่งเรืองจากการค้าทางทะเลและนาเกลือ มีถนนประวัติศาสตร์ยาวประมาณ 500 เมตร."},
+ "Amano Iwato Shrine":{img:"https://res-2.cloudinary.com/jnto/image/upload/w_750%2Ch_503%2Cc_fill%2Cf_auto%2Cfl_lossy%2Cq_auto/v1508563623/miyazaki/Miyazaki1709_2.jpg",desc:"Amano Iwato Shrine ศาลเจ้าที่เกี่ยวข้องกับตำนานเทพี Amaterasu ในเขต Takachiho จังหวัด Miyazaki."},
+ "Amano Yasukawara":{img:"https://res.cloudinary.com/jnto/image/upload/w_750%2Ch_503%2Cfl_lossy%2Cf_auto/v1516505613/miyazaki/Miyazaki1709_3",desc:"ถ้ำ Amano Yasukawara ริมแม่น้ำ เดินจาก Amano Iwato Shrine ประมาณ 10 นาที มีหินกองเล็ก ๆ จำนวนมากที่ผู้มาเยือนวางไว้ตามความเชื่อ."},
+ "Munakata Taisha Hetsugu":{img:"https://upload.wikimedia.org/wikipedia/commons/1/15/Munakata-taisha%2C_shaden.JPG",desc:"ศาลเจ้า Munakata Taisha Hetsugu (宗像大社 辺津宮) ศาลเจ้าหลักบนเกาะคิวชูของกลุ่มศาลเจ้า Munakata ซึ่งเป็นส่วนหนึ่งของมรดกโลก Sacred Island of Okinoshima and Associated Sites in the Munakata Region."},
+ "Miyajidake Shrine":{img:"https://upload.wikimedia.org/wikipedia/commons/c/c4/Miyajidake_shrine.jpg",desc:"ศาลเจ้า Miyajidake ในเมือง Fukutsu มีชื่อเสียงจากเชือกชิเมนาวะขนาดใหญ่และแนวถนน Path of Light ที่ทอดตรงสู่ทะเล."},
  "Mt. Inasa":{img:"https://commons.wikimedia.org/wiki/Special:FilePath/Nagasaki%20City%20view%20from%20Mt%20Inasa00s5.jpg?width=1600",desc:"วิวกลางคืนของเมือง Nagasaki และอ่าวจากจุดชมวิวบนภูเขา Inasa."},
  "Daikanbo":{img:"https://cdn.jeepe.jp/uploads/public_image/image/4787/normal_bfbd23b2-8ba7-4f70-8ba2-f430d16470fe.jpg",desc:"จุดชมวิว Daikanbo มองเห็นแอ่งภูเขาไฟ Aso และแนวภูเขา Aso Five Peaks."},
  "Kusasenri":{img:"https://cdn.jeepe.jp/uploads/public_image/image/4787/normal_bfbd23b2-8ba7-4f70-8ba2-f430d16470fe.jpg",desc:"ทุ่งหญ้า Kusasenri ที่เปิดมุมมองกว้างของภูเขาไฟ Aso."},
  "Nanzoin":{img:"https://static.gltjp.com/glt/data/article/21000/20187/20260101_173930_f91821c7_w1920.webp",desc:"พระพุทธรูปปางไสยาสน์สำริดขนาดใหญ่ของวัด Nanzoin."},
  "Umi Jigoku":{img:"https://commons.wikimedia.org/wiki/Special:FilePath/Beppu%20Umi-jigoku01n3200.jpg?width=1600",desc:"บ่อน้ำพุร้อนสีฟ้าโคบอลต์ Umi Jigoku ในเมือง Beppu."},
  "Kinrin Lake":{img:"https://commons.wikimedia.org/wiki/Special:FilePath/Lake%20Kinrin.JPG?width=1600",desc:"ทะเลสาบ Kinrin ใน Yufuin ซึ่งมีไอน้ำลอยเหนือผิวน้ำในช่วงอากาศเย็น."},
+ "Ohori Park":{img:"https://commons.wikimedia.org/wiki/Special:FilePath/Ohori%20Park%2C%20Fukuoka.JPG?width=1600",desc:"สวน Ohori Park และทะเลสาบขนาดใหญ่ใจกลางเมือง Fukuoka."},
+ "Marine World Uminonakamichi":{img:"https://commons.wikimedia.org/wiki/Special:FilePath/Marine%20World%20from%20Uminonakamichi%20Seaside%20Park.jpg?width=1600",desc:"Marine World Uminonakamichi อควาเรียมริมทะเลทางตอนเหนือของ Fukuoka."},
+ "Momochi Seaside Park":{img:"https://commons.wikimedia.org/wiki/Special:FilePath/Seaside%20Momochi%20Seaside%20Park%20Fukuoka%20Tower%20and%20Marizon%20at%20sunset%20Sawara-ku%20Fukuoka%2020240116.jpg?width=1600",desc:"ชายหาด Seaside Momochi มองเห็น Fukuoka Tower และอาคาร Marizon ริมทะเล."},
+ "Marizon":{img:"https://commons.wikimedia.org/wiki/Special:FilePath/Seaside%20Momochi%20Seaside%20Park%20Fukuoka%20Tower%20and%20Marizon%20at%20sunset%20Sawara-ku%20Fukuoka%2020240116.jpg?width=1600",desc:"Marizon อาคารริมน้ำบริเวณชายหาด Momochi."},
+ "Fukuoka Tower":{img:"https://commons.wikimedia.org/wiki/Special:FilePath/Fukuoka%20Tower%20and%20pine%20trees%20from%20beach%20of%20Seaside%20Momochi%20Seaside%20Park.jpg?width=1600",desc:"Fukuoka Tower มองจากชายหาด Seaside Momochi."},
  "Canal City Hakata":{img:"https://commons.wikimedia.org/wiki/Special:FilePath/Canal%20City%20Hakata.jpg?width=1600",desc:"Canal City Hakata ศูนย์การค้าและความบันเทิงขนาดใหญ่ในย่าน Hakata."},
  "Tenjin":{img:"https://commons.wikimedia.org/wiki/Special:FilePath/Tenjin%20Nishi-dori%20Street%2020150604.JPG?width=1600",desc:"ย่าน Tenjin ศูนย์กลางช้อปปิ้งและร้านค้าของ Fukuoka."},
  "Tenjin Underground Mall":{img:"https://commons.wikimedia.org/wiki/Special:FilePath/Tenjin%20Nishi-dori%20Street%2020150604.JPG?width=1600",desc:"Tenjin Chikagai ทางเดินช้อปปิ้งใต้ดินที่เชื่อมต่อสถานีและห้างในย่าน Tenjin."},
- "Hakata Station / AMU Plaza":{img:"https://commons.wikimedia.org/wiki/Special:FilePath/Hakata%20Station.JPG?width=1600",desc:"สถานี Hakata และอาคาร JR Hakata City ซึ่งเป็นแหล่งช้อปปิ้งสำคัญ."}
+ "Hakata Station / AMU Plaza":{img:"https://commons.wikimedia.org/wiki/Special:FilePath/Hakata%20Station.JPG?width=1600",desc:"สถานี Hakata และอาคาร JR Hakata City ซึ่งเป็นแหล่งช้อปปิ้งสำคัญ."},
+  "Aso Volcano Museum / Nakadake area":{img:"https://upload.wikimedia.org/wikipedia/commons/8/8d/View_of_Mount_Nakadake_from_Aso_Volcano_Museum.jpg",desc:"ปล่องภูเขาไฟ Nakadake ในแอ่งภูเขาไฟ Aso — การเข้าถึงปล่องขึ้นกับประกาศความปลอดภัยและสภาพก๊าซในวันเดินทาง."},
+  "Nakadake area":{img:"https://upload.wikimedia.org/wikipedia/commons/8/8d/View_of_Mount_Nakadake_from_Aso_Volcano_Museum.jpg",desc:"ภูเขาไฟ Nakadake เป็นพื้นที่ภูเขาไฟที่ยังคุกรุ่น ควรตรวจสอบประกาศจำกัดการเข้าพื้นที่ก่อนเดินทาง."},
+  "Yunotsubo Street":{img:"https://komc.visit-kyushu.com/assets/photo/9/large/20e317a8f87e905c35c8b196be233ed6.jpg",desc:"ถนน Yunotsubo Kaido ใน Yufuin เต็มไปด้วยร้านขนม คาเฟ่ และร้านของฝาก."},
+  "Floral Village":{img:"https://komc.visit-kyushu.com/assets/photo/9/large/1e3ffd35c19ad970111645298a4ec7a3.jpg",desc:"Yufuin Floral Village ย่านร้านค้าและอาคารสไตล์หมู่บ้านอังกฤษขนาดเล็ก."},
+   "Chinoike Jigoku":{img:"https://commons.wikimedia.org/wiki/Special:FilePath/Beppu%20Chinoike-jigoku01n4272.jpg?width=1600",desc:"Chinoike Jigoku หรือบ่อนรกสีแดงใน Beppu หนึ่งในบ่อน้ำพุร้อนชื่อดังของย่าน Kannawa."},
+  "Steam Vents":{img:"https://sukima.com/85_beppu/16yama06.jpg",desc:"ไอน้ำจากแหล่งน้ำพุร้อนใต้พิภพในเมือง Beppu เป็นภาพบรรยากาศของย่าน Jigoku Meguri."}
 };
 const filters=document.getElementById('filters'),daysEl=document.getElementById('days');
 filters.innerHTML='<button class="daybtn active" data-day="all">All days</button>'+days.map(d=>`<button class="daybtn" data-day="${d.n}">Day ${d.n}</button>`).join('');
 function mapUrl(q){return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q)}
-function renderDays(){daysEl.innerHTML=days.map(d=>`<article class="day" data-card="${d.n}"><div class="dayvisual" style="background-image:url('${d.img}')"><div class="daylabel"><small>${d.date}</small><b>DAY ${d.n}</b></div></div><div class="daybody"><div class="daytop"><h3>${d.title}</h3><span class="weather">☼ ${d.temp}</span></div><p class="daydesc">${d.desc}</p><div class="timeline">${d.events.map(e=>{const place=Object.keys(attractionPhotos).find(k=>e[1].toLowerCase().includes(k.toLowerCase()));return `<div class="event"><time>${e[0]}</time><div>${place?`<button class="event-place" type="button" data-place="${place}">${e[1]} <span aria-hidden="true">↗</span></button>`:`<strong>${e[1]}</strong>`}<em>${e[2]}</em></div></div>`}).join('')}</div><div class="tags">${d.food.map(f=>`<span class="tag">Taste · ${f}</span>`).join('')}</div><div class="daylinks"><a target="_blank" rel="noopener" href="${mapUrl(d.maps)}">Open route & places ↗</a></div></div></article>`).join('')}
+function renderDays(){daysEl.innerHTML=days.map(d=>`<article class="day" data-card="${d.n}"><div class="dayvisual" style="background-image:url('${d.img}')"><div class="daylabel"><small>${d.date}</small><b>DAY ${d.n}</b></div></div><div class="daybody"><div class="daytop"><h3>${d.title}</h3><span class="weather">☼ ${d.temp}</span></div><p class="daydesc">${d.desc}</p><div class="timeline">${d.events.map(e=>{const places=e[3]||[Object.keys(attractionPhotos).find(k=>e[1].toLowerCase().includes(k.toLowerCase()))].filter(Boolean);return `<div class="event"><time>${e[0]}</time><div>${places.length?places.map(place=>`<button class="event-place" type="button" data-place="${place}">${place} <span aria-hidden="true">↗</span></button>`).join(' · '):`<strong>${e[1]}</strong>`}<em>${e[2]}</em></div></div>`}).join('')}</div>${parkingByDay[d.n]?`<section class="parking-notes"><h4>Parking guide · ที่จอดรถ</h4>${parkingByDay[d.n].map(p=>`<div class="parking-item"><b>${p[0]}</b><br>${p[1]} <a target="_blank" rel="noopener" href="${p[2]}">เปิดแผนที่ลานจอด ↗</a></div>`).join("")}<p class="parking-disclaimer">ข้อมูลจากเว็บไซต์ทางการ/แหล่งข้อมูลท่องเที่ยวที่ตรวจสอบได้ ณ วันที่จัดทำ โปรดดูป้ายหน้างานและยืนยันค่าจอดก่อนเข้าจอด</p></section>`:""}<div class="tags">${d.food.map(f=>`<span class="tag">Taste · ${f}</span>`).join('')}</div><div class="day-route"><div class="day-route-head"><b>Daily route map</b><span>แตะชื่อสถานที่เพื่อเปิด Google Maps</span></div><div class="route-stops">${d.mapStops.map((stop,i)=>`<a class="route-stop" target="_blank" rel="noopener" href="${mapUrl(stop)}"><small>STOP ${String(i+1).padStart(2,"0")}</small><b>${stop.split(",")[0]}</b></a>${i<d.mapStops.length-1?`<span class="route-arrow" aria-hidden="true">→</span>`:""}`).join("")}</div><p class="route-hint">แผนผังนี้แสดงลำดับการแวะโดยสังเขป ไม่ใช่แผนที่ตามสัดส่วนหรือการนำทางจริง · ตรวจสอบเส้นทางและเวลาเดินทางใน Google Maps อีกครั้ง</p></div></div></article>`).join('')}
 filters.addEventListener('click',e=>{if(!e.target.matches('button'))return;filters.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b===e.target));const v=e.target.dataset.day;document.querySelectorAll('.day').forEach(c=>c.hidden=v!=='all'&&c.dataset.card!==v)});
 renderDays();
 const photoModal=document.getElementById('photoModal'),photoImage=document.getElementById('photoImage'),photoTitle=document.getElementById('photoTitle'),photoDescription=document.getElementById('photoDescription');
 function closePhoto(){photoModal.classList.remove('open');photoModal.setAttribute('aria-hidden','true');photoImage.src='';}
-daysEl.addEventListener('click',e=>{const btn=e.target.closest('[data-place]');if(!btn)return;const place=btn.dataset.place,info=attractionPhotos[place];if(!info)return;photoTitle.textContent=place;photoDescription.textContent=info.desc;photoImage.src=info.img;photoImage.alt=place;photoModal.classList.add('open');photoModal.setAttribute('aria-hidden','false');document.getElementById('photoClose').focus();});
+daysEl.addEventListener('click',e=>{const btn=e.target.closest('[data-place]');if(!btn)return;const place=btn.dataset.place,info=attractionPhotos[place];if(!info)return;photoTitle.textContent=place;photoDescription.textContent=info.desc;photoImage.onerror=()=>{photoImage.onerror=null;photoImage.style.display='none';photoDescription.textContent=info.desc+' (รูปภาพโหลดไม่สำเร็จ กรุณาลองเปิดอีกครั้งเมื่อมีอินเทอร์เน็ต)';};photoImage.onload=()=>{photoImage.style.display='block';};photoImage.style.display='block';photoImage.src=info.img;photoImage.alt=place;photoModal.classList.add('open');photoModal.setAttribute('aria-hidden','false');document.getElementById('photoClose').focus();});
 document.getElementById('photoClose').addEventListener('click',closePhoto);
 photoModal.addEventListener('click',e=>{if(e.target===photoModal)closePhoto();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&photoModal.classList.contains('open'))closePhoto();});
-const scores=[["Glover Garden","บ้านตะวันตกและวิวท่าเรือ",9.5],["Munakata Taisha Hetsugu","ศาลเจ้าและมรดกโลก",9.5],["Miyajidake Shrine","ศาลเจ้าและ Path of Light",9],["Takachiho Gorge","ช่องเขาและน้ำตก",10],["Manai Waterfall","น้ำตกในช่องเขา",10],["Daikanbo","จุดชมวิว Aso",9.5],["Kusasenri","ทุ่งหญ้า Aso",9.5],["Mt. Inasa","วิวกลางคืน Nagasaki",9.5],["Kumamoto Castle","ปราสาทคุมาโมโตะ",9.5],["Sakurai Futamigaura","ชายฝั่ง Itoshima",9],["Kinrin Lake","ทะเลสาบ Yufuin",9],["Nanzoin","วัดและพระนอน",9],["Yunotsubo Street","ถนนเดินเล่น Yufuin",8.5],["Dejima","ย่านประวัติศาสตร์",8]];
+const scores=[["Takachiho Gorge","ช่องเขาและน้ำตก",10],["Manai Waterfall","น้ำตกในช่องเขา",10],["Daikanbo","จุดชมวิว Aso",9.5],["Kusasenri","ทุ่งหญ้า Aso",9.5],["Mt. Inasa","วิวกลางคืน Nagasaki",9.5],["Kumamoto Castle","ปราสาทคุมาโมโตะ",9.5],["Sakurai Futamigaura","ชายฝั่ง Itoshima",9],["Kinrin Lake","ทะเลสาบ Yufuin",9],["Nanzoin","วัดและพระนอน",9],["Munakata Taisha Hetsugu","ศาลเจ้ามรดกโลก",9.5],["Yunotsubo Street","ถนนเดินเล่น Yufuin",8.5],["Dejima","ย่านประวัติศาสตร์",8],["Miyajidake Shrine","ศาลเจ้าและ Path of Light",9.5]];
 document.getElementById('scoreslist').innerHTML=scores.map(s=>`<div class="score"><div><b>${s[0]}</b><small>${s[1]}</small></div><strong>${s[2].toFixed(1)}</strong></div>`).join('');
+
+
+// Japanese Travel Phrases — 60 practical phrases for this itinerary.
+const jpPhrases = [
+{c:"พื้นฐาน",j:"こんにちは。",r:"Konnichiwa.",t:"สวัสดีครับ"},
+{c:"พื้นฐาน",j:"ありがとうございます。",r:"Arigatou gozaimasu.",t:"ขอบคุณมากครับ"},
+{c:"พื้นฐาน",j:"すみません。",r:"Sumimasen.",t:"ขอโทษครับ / ขอรบกวนหน่อยครับ"},
+{c:"พื้นฐาน",j:"お願いします。",r:"Onegaishimasu.",t:"รบกวนด้วยครับ / ขอความกรุณาครับ"},
+{c:"พื้นฐาน",j:"はい、わかりました。",r:"Hai, wakarimashita.",t:"ครับ เข้าใจแล้วครับ"},
+{c:"พื้นฐาน",j:"日本語があまり話せません。",r:"Nihongo ga amari hanasemasen.",t:"ผมพูดภาษาญี่ปุ่นไม่ค่อยได้ครับ"},
+{c:"พื้นฐาน",j:"英語を話せますか？",r:"Eigo o hanasemasu ka?",t:"พูดภาษาอังกฤษได้ไหมครับ"},
+{c:"พื้นฐาน",j:"もう一度お願いします。",r:"Mou ichido onegaishimasu.",t:"รบกวนพูดอีกครั้งได้ไหมครับ"},
+{c:"ซื้อของ",j:"これはいくらですか？",r:"Kore wa ikura desu ka?",t:"อันนี้ราคาเท่าไหร่ครับ"},
+{c:"ซื้อของ",j:"これをください。",r:"Kore o kudasai.",t:"ขออันนี้ครับ"},
+{c:"ซื้อของ",j:"ほかのサイズはありますか？",r:"Hoka no saizu wa arimasu ka?",t:"มีไซซ์อื่นไหมครับ"},
+{c:"ซื้อของ",j:"試着してもいいですか？",r:"Shichaku shite mo ii desu ka?",t:"ลองสวมได้ไหมครับ"},
+{c:"ซื้อของ",j:"袋をください。",r:"Fukuro o kudasai.",t:"ขอถุงด้วยครับ"},
+{c:"ซื้อของ",j:"免税できますか？",r:"Menzei dekimasu ka?",t:"ทำ Tax-free ได้ไหมครับ"},
+{c:"ซื้อของ",j:"クレジットカードは使えますか？",r:"Kurejitto kaado wa tsukaemasu ka?",t:"ใช้บัตรเครดิตได้ไหมครับ"},
+{c:"ซื้อของ",j:"別々に払えますか？",r:"Betsubetsu ni haraemasu ka?",t:"จ่ายแยกกันได้ไหมครับ"},
+{c:"ซื้อของ",j:"これを見せてもらえますか？",r:"Kore o misete moraemasu ka?",t:"ขอดูอันนี้หน่อยได้ไหมครับ"},
+{c:"ร้านอาหาร",j:"二人です。",r:"Futari desu.",t:"มาสองคนครับ"},
+{c:"ร้านอาหาร",j:"メニューをください。",r:"Menyuu o kudasai.",t:"ขอเมนูหน่อยครับ"},
+{c:"ร้านอาหาร",j:"おすすめは何ですか？",r:"Osusume wa nan desu ka?",t:"เมนูแนะนำคืออะไรครับ"},
+{c:"ร้านอาหาร",j:"これを一つお願いします。",r:"Kore o hitotsu onegaishimasu.",t:"ขออันนี้หนึ่งที่ครับ"},
+{c:"ร้านอาหาร",j:"水をください。",r:"Mizu o kudasai.",t:"ขอน้ำเปล่าครับ"},
+{c:"ร้านอาหาร",j:"辛くしないでください。",r:"Karakushinaide kudasai.",t:"กรุณาทำไม่เผ็ดครับ"},
+{c:"ร้านอาหาร",j:"これは何ですか？",r:"Kore wa nan desu ka?",t:"นี่คืออะไรครับ"},
+{c:"ร้านอาหาร",j:"持ち帰りできますか？",r:"Mochikaeri dekimasu ka?",t:"ห่อกลับได้ไหมครับ"},
+{c:"ร้านอาหาร",j:"お会計をお願いします。",r:"Okaikei o onegaishimasu.",t:"เช็กบิลด้วยครับ"},
+{c:"ร้านอาหาร",j:"とてもおいしいです。",r:"Totemo oishii desu.",t:"อร่อยมากครับ"},
+{c:"ถามทาง",j:"トイレはどこですか？",r:"Toire wa doko desu ka?",t:"ห้องน้ำอยู่ที่ไหนครับ"},
+{c:"ถามทาง",j:"駅はどこですか？",r:"Eki wa doko desu ka?",t:"สถานีรถไฟอยู่ที่ไหนครับ"},
+{c:"ถามทาง",j:"ここから遠いですか？",r:"Koko kara tooi desu ka?",t:"จากที่นี่ไกลไหมครับ"},
+{c:"ถามทาง",j:"ここへはどう行けばいいですか？",r:"Koko e wa dou ikeba ii desu ka?",t:"ไปที่นี่ต้องไปอย่างไรครับ"},
+{c:"ถามทาง",j:"地図を見せてください。",r:"Chizu o misete kudasai.",t:"ช่วยดูแผนที่ให้หน่อยครับ"},
+{c:"ถามทาง",j:"この道で合っていますか？",r:"Kono michi de atte imasu ka?",t:"มาทางนี้ถูกไหมครับ"},
+{c:"ถามทาง",j:"近くにコンビニはありますか？",r:"Chikaku ni konbini wa arimasu ka?",t:"มีร้านสะดวกซื้อใกล้ ๆ ไหมครับ"},
+{c:"ถามทาง",j:"写真を撮ってもらえますか？",r:"Shashin o totte moraemasu ka?",t:"ช่วยถ่ายรูปให้หน่อยได้ไหมครับ"},
+{c:"เดินทาง",j:"この電車は博多駅に行きますか？",r:"Kono densha wa Hakata-eki ni ikimasu ka?",t:"รถไฟขบวนนี้ไปสถานีฮากาตะไหมครับ"},
+{c:"เดินทาง",j:"次の駅で降ります。",r:"Tsugi no eki de orimasu.",t:"ผมจะลงสถานีถัดไปครับ"},
+{c:"เดินทาง",j:"切符はどこで買えますか？",r:"Kippu wa doko de kaemasu ka?",t:"ซื้อตั๋วได้ที่ไหนครับ"},
+{c:"เดินทาง",j:"このバスは〇〇に行きますか？",r:"Kono basu wa 〇〇 ni ikimasu ka?",t:"รถบัสคันนี้ไป…ไหมครับ"},
+{c:"เดินทาง",j:"ここで降ろしてください。",r:"Koko de oroshite kudasai.",t:"รบกวนจอดให้ลงตรงนี้ครับ"},
+{c:"เดินทาง",j:"駐車場はどこですか？",r:"Chuushajou wa doko desu ka?",t:"ลานจอดรถอยู่ที่ไหนครับ"},
+{c:"เดินทาง",j:"ガソリンスタンドはどこですか？",r:"Gasorin sutando wa doko desu ka?",t:"ปั๊มน้ำมันอยู่ที่ไหนครับ"},
+{c:"เดินทาง",j:"レンタカーを返却したいです。",r:"Rentakaa o henkyaku shitai desu.",t:"ผมต้องการคืนรถเช่าครับ"},
+{c:"โรงแรม",j:"予約しています。",r:"Yoyaku shite imasu.",t:"ผมจองไว้แล้วครับ"},
+{c:"โรงแรม",j:"チェックインをお願いします。",r:"Chekku-in o onegaishimasu.",t:"ขอเช็กอินครับ"},
+{c:"โรงแรม",j:"荷物を預かってもらえますか？",r:"Nimotsu o azukatte moraemasu ka?",t:"ฝากกระเป๋าไว้ได้ไหมครับ"},
+{c:"โรงแรม",j:"Wi-Fiのパスワードは何ですか？",r:"Wi-Fi no pasuwaado wa nan desu ka?",t:"รหัส Wi-Fi คืออะไรครับ"},
+{c:"โรงแรม",j:"チェックアウトは何時ですか？",r:"Chekkuauto wa nanji desu ka?",t:"เช็กเอาต์กี่โมงครับ"},
+{c:"โรงแรม",j:"タクシーを呼んでもらえますか？",r:"Takushii o yonde moraemasu ka?",t:"ช่วยเรียกแท็กซี่ให้ได้ไหมครับ"},
+{c:"สถานที่ในทริป",j:"高千穂峡のボート乗り場はどこですか？",r:"Takachiho-kyo no booto noriba wa doko desu ka?",t:"ท่าเรือพายที่ช่องเขาทาคาชิโฮะอยู่ที่ไหนครับ"},
+{c:"สถานที่ในทริป",j:"ボートの予約をしています。",r:"Booto no yoyaku o shite imasu.",t:"ผมจองเรือไว้แล้วครับ"},
+{c:"สถานที่ในทริป",j:"今日、ボートに乗れますか？",r:"Kyou, booto ni noremasu ka?",t:"วันนี้ยังสามารถลงเรือได้ไหมครับ"},
+{c:"สถานที่ในทริป",j:"天岩戸神社へはどう行けばいいですか？",r:"Amano Iwato-jinja e wa dou ikeba ii desu ka?",t:"ไปศาลเจ้าอามาโนะอิวาโตะอย่างไรครับ"},
+{c:"สถานที่ในทริป",j:"天安河原まで歩いて何分ですか？",r:"Amano Yasukawara made aruite nanpun desu ka?",t:"เดินไป Amano Yasukawara ใช้เวลากี่นาทีครับ"},
+{c:"สถานที่ในทริป",j:"島原港から熊本港までのフェリーはここですか？",r:"Shimabara-kou kara Kumamoto-kou made no ferii wa koko desu ka?",t:"เรือเฟอร์รี่จากท่าเรือชิมาบาระไปคุมาโมโตะขึ้นที่นี่ใช่ไหมครับ"},
+{c:"สถานที่ในทริป",j:"湯布院の金鱗湖はどこですか？",r:"Yufuin no Kinrin-ko wa doko desu ka?",t:"ทะเลสาบคินรินในยูฟุอินอยู่ที่ไหนครับ"},
+{c:"สถานที่ในทริป",j:"海地獄の入場券はどこで買えますか？",r:"Umi Jigoku no nyuujouken wa doko de kaemasu ka?",t:"ซื้อตั๋วเข้า Umi Jigoku ได้ที่ไหนครับ"},
+{c:"สถานที่ในทริป",j:"宮地嶽神社の大しめ縄を見たいです。",r:"Miyajidake-jinja no ooshimenawa o mitai desu.",t:"ผมอยากไปชมเชือกชิเมนาวะขนาดใหญ่ที่ศาลเจ้ามิยาจิดาเกะครับ"},
+{c:"สถานที่ในทริป",j:"マリンワールドは何時に開きますか？",r:"Marin Waarudo wa nanji ni akimasu ka?",t:"Marine World เปิดกี่โมงครับ"},
+{c:"สถานที่ในทริป",j:"ここで写真を撮ってもいいですか？",r:"Koko de shashin o totte mo ii desu ka?",t:"ถ่ายรูปตรงนี้ได้ไหมครับ"},
+{c:'สนามบิน',j:'到着ロビーはどこですか？',r:'Touchaku robii wa doko desu ka?',t:'โถงผู้โดยสารขาเข้าอยู่ที่ไหนครับ'},
+{c:'สนามบิน',j:'預けた荷物はどこで受け取れますか？',r:'Azuketa nimotsu wa doko de uketoremasu ka?',t:'รับกระเป๋าโหลดใต้เครื่องได้ที่ไหนครับ'},
+{c:'สนามบิน',j:'この荷物を機内に持ち込めますか？',r:'Kono nimotsu o kinai ni mochikomemasu ka?',t:'สัมภาระชิ้นนี้นำขึ้นเครื่องได้ไหมครับ'},
+{c:'สนามบิน',j:'空港行きのバス乗り場はどこですか？',r:'Kuukou-yuki no basu noriba wa doko desu ka?',t:'ป้ายรถบัสไปสนามบินอยู่ที่ไหนครับ'},
+{c:'สนามบิน',j:'搭乗口は何番ですか？',r:'Toujouguchi wa nanban desu ka?',t:'ประตูขึ้นเครื่องหมายเลขอะไรครับ'},
+{c:'สนามบิน',j:'遅延していますか？',r:'Chien shite imasu ka?',t:'เที่ยวบินล่าช้าอยู่ไหมครับ'},
+{c:'สนามบิน',j:'チェックインカウンターはどこですか？',r:'Chekku-in kauntaa wa doko desu ka?',t:'เคาน์เตอร์เช็กอินอยู่ที่ไหนครับ'},
+{c:'สื่อสารและขอความช่วยเหลือ',j:'ゆっくり話してください。',r:'Yukkuri hanashite kudasai.',t:'กรุณาพูดช้า ๆ หน่อยครับ'},
+{c:'สื่อสารและขอความช่วยเหลือ',j:'紙に書いてもらえますか？',r:'Kami ni kaite moraemasu ka?',t:'ช่วยเขียนลงกระดาษให้ได้ไหมครับ'},
+{c:'สื่อสารและขอความช่วยเหลือ',j:'翻訳アプリを使ってもいいですか？',r:"Hon'yaku apuri o tsukatte mo ii desu ka?",t:'ขอใช้แอปแปลภาษาได้ไหมครับ'},
+{c:'สื่อสารและขอความช่วยเหลือ',j:'少し待ってください。',r:'Sukoshi matte kudasai.',t:'กรุณารอสักครู่ครับ'},
+{c:'สื่อสารและขอความช่วยเหลือ',j:'大丈夫です。',r:'Daijoubu desu.',t:'ไม่เป็นไรครับ / ผมโอเคครับ'},
+{c:'สื่อสารและขอความช่วยเหลือ',j:'助けてください。',r:'Tasukete kudasai.',t:'ช่วยด้วยครับ'},
+{c:'สื่อสารและขอความช่วยเหลือ',j:'これはどういう意味ですか？',r:'Kore wa dou iu imi desu ka?',t:'อันนี้หมายความว่าอะไรครับ'},
+{c:'สื่อสารและขอความช่วยเหลือ',j:'タイ語の説明はありますか？',r:'Tai-go no setsumei wa arimasu ka?',t:'มีคำอธิบายภาษาไทยไหมครับ'},
+{c:'ร้านสะดวกซื้อ',j:'温めてください。',r:'Atatamete kudasai.',t:'ช่วยอุ่นอาหารให้หน่อยครับ'},
+{c:'ร้านสะดวกซื้อ',j:'お箸を二膳ください。',r:'Ohashi o nizen kudasai.',t:'ขอตะเกียบสองคู่ครับ'},
+{c:'ร้านสะดวกซื้อ',j:'スプーンを一つください。',r:'Supuun o hitotsu kudasai.',t:'ขอช้อนหนึ่งคันครับ'},
+{c:'ร้านสะดวกซื้อ',j:'袋は要りません。',r:'Fukuro wa irimasen.',t:'ไม่รับถุงครับ'},
+{c:'ร้านสะดวกซื้อ',j:'レシートをください。',r:'Reshiito o kudasai.',t:'ขอใบเสร็จด้วยครับ'},
+{c:'ร้านสะดวกซื้อ',j:'電子マネーは使えますか？',r:'Denshi manee wa tsukaemasu ka?',t:'ใช้เงินอิเล็กทรอนิกส์ได้ไหมครับ'},
+{c:'ร้านสะดวกซื้อ',j:'ATMはどこにありますか？',r:'ATM wa doko ni arimasu ka?',t:'ตู้ ATM อยู่ตรงไหนครับ'},
+{c:'ร้านอาหาร',j:'アレルギーはありません。',r:'Arerugii wa arimasen.',t:'ผมไม่มีอาการแพ้อาหารครับ'},
+{c:'ร้านอาหาร',j:'豚肉は入っていますか？',r:'Butaniku wa haitte imasu ka?',t:'มีเนื้อหมูผสมอยู่ไหมครับ'},
+{c:'ร้านอาหาร',j:'生ものは入っていますか？',r:'Namamono wa haitte imasu ka?',t:'มีวัตถุดิบดิบอยู่ไหมครับ'},
+{c:'ร้านอาหาร',j:'ご飯を少なめにできますか？',r:'Gohan o sukuname ni dekimasu ka?',t:'ขอข้าวน้อยหน่อยได้ไหมครับ'},
+{c:'ร้านอาหาร',j:'注文を追加したいです。',r:'Chuumon o tsuika shitai desu.',t:'ผมต้องการสั่งเพิ่มครับ'},
+{c:'ร้านอาหาร',j:'まだ料理が来ていません。',r:'Mada ryouri ga kite imasen.',t:'อาหารที่สั่งยังไม่มาครับ'},
+{c:'ร้านอาหาร',j:'別々に会計できますか？',r:'Betsubetsu ni kaikei dekimasu ka?',t:'คิดเงินแยกกันได้ไหมครับ'},
+{c:'ร้านอาหาร',j:'現金で払います。',r:'Genkin de hाराimasu.',t:'ผมจ่ายเป็นเงินสดครับ'},
+{c:'รถไฟและรถบัส',j:'博多駅までの切符を二枚ください。',r:'Hakata-eki made no kippu o nimai kudasai.',t:'ขอตั๋วไปสถานีฮากาตะสองใบครับ'},
+{c:'รถไฟและรถบัส',j:'何番線から出発しますか？',r:'Nan-bansen kara shuppatsu shimasu ka?',t:'ออกเดินทางจากชานชาลาหมายเลขอะไรครับ'},
+{c:'รถไฟและรถบัส',j:'この席は空いていますか？',r:'Kono seki wa aite imasu ka?',t:'ที่นั่งนี้ว่างไหมครับ'},
+{c:'รถไฟและรถบัส',j:'乗り換えが必要ですか？',r:'Norikae ga hitsuyou desu ka?',t:'จำเป็นต้องเปลี่ยนขบวนไหมครับ'},
+{c:'รถไฟและรถบัส',j:'次のバスは何時ですか？',r:'Tsugi no basu wa nanji desu ka?',t:'รถบัสเที่ยวถัดไปกี่โมงครับ'},
+{c:'รถไฟและรถบัส',j:'交通系ICカードは使えますか？',r:'Koutsuu-kei IC kaado wa tsukaemasu ka?',t:'ใช้บัตร IC สำหรับเดินทางได้ไหมครับ'},
+{c:'รถไฟและรถบัส',j:'降車ボタンを押せばいいですか？',r:'Kousha botan o oseba ii desu ka?',t:'ต้องกดปุ่มลงรถใช่ไหมครับ'},
+{c:'รถเช่าและขับรถ',j:'レンタカーを予約しています。',r:'Rentakaa o yoyaku shite imasu.',t:'ผมจองรถเช่าไว้แล้วครับ'},
+{c:'รถเช่าและขับรถ',j:'保険の内容を説明してください。',r:'Hoken no naiyou o setsumei shite kudasai.',t:'ช่วยอธิบายรายละเอียดประกันให้หน่อยครับ'},
+{c:'รถเช่าและขับรถ',j:'車に傷があります。',r:'Kuruma ni kizu ga arimasu.',t:'รถมีรอยขีดข่วนครับ'},
+{c:'รถเช่าและขับรถ',j:'返却場所はここで合っていますか？',r:'Henkyaku basho wa koko de atte imasu ka?',t:'จุดคืนรถคือที่นี่ถูกต้องไหมครับ'},
+{c:'รถเช่าและขับรถ',j:'満タンで返却すればいいですか？',r:'Mantan de henkyaku sureba ii desu ka?',t:'ต้องเติมน้ำมันให้เต็มก่อนคืนรถใช่ไหมครับ'},
+{c:'รถเช่าและขับรถ',j:'近くのガソリンスタンドを教えてください。',r:'Chikaku no gasorin sutando o oshiete kudasai.',t:'ช่วยบอกปั๊มน้ำมันใกล้ ๆ หน่อยครับ'},
+{c:'รถเช่าและขับรถ',j:'高速道路を使いたいです。',r:'Kousoku-douro o tsukaitai desu.',t:'ผมต้องการใช้ทางด่วนครับ'},
+{c:'โรงแรม',j:'二泊予約しています。',r:'Nihaku yoyaku shite imasu.',t:'ผมจองไว้สองคืนครับ'},
+{c:'โรงแรม',j:'朝食は何時からですか？',r:'Choushoku wa nanji kara desu ka?',t:'อาหารเช้าเริ่มกี่โมงครับ'},
+{c:'โรงแรม',j:'部屋に問題があります。',r:'Heya ni mondai ga arimasu.',t:'ห้องพักมีปัญหาครับ'},
+{c:'โรงแรม',j:'タオルをもう一枚ください。',r:'Taoru o mou ichimai kudasai.',t:'ขอผ้าเช็ดตัวเพิ่มอีกหนึ่งผืนครับ'},
+{c:'โรงแรม',j:'暖房がつきません。',r:'Danbou ga tsukimasen.',t:'เครื่องทำความร้อนไม่ทำงานครับ'},
+{c:'โรงแรม',j:'荷物をチェックアウト後も預けられますか？',r:'Nimotsu o chekku-auto go mo azukeraremasu ka?',t:'ฝากกระเป๋าหลังเช็กเอาต์ได้ไหมครับ'},
+{c:'สถานการณ์ฉุกเฉิน',j:'気分が悪いです。',r:'Kibun ga warui desu.',t:'ผมรู้สึกไม่สบายครับ'},
+{c:'สถานการณ์ฉุกเฉิน',j:'病院へ連れて行ってください。',r:'Byouin e tsurete itte kudasai.',t:'กรุณาพาผมไปโรงพยาบาลครับ'},
+{c:'สถานการณ์ฉุกเฉิน',j:'救急車を呼んでください。',r:'Kyuukyuusha o yonde kudasai.',t:'กรุณาเรียกรถพยาบาลให้ด้วยครับ'},
+{c:'สถานการณ์ฉุกเฉิน',j:'警察を呼んでください。',r:'Keisatsu o yonde kudasai.',t:'กรุณาเรียกตำรวจให้ด้วยครับ'},
+{c:'สถานการณ์ฉุกเฉิน',j:'財布をなくしました。',r:'Saifu o nakushimashita.',t:'ผมทำกระเป๋าสตางค์หายครับ'},
+{c:'สถานการณ์ฉุกเฉิน',j:'パスポートをなくしました。',r:'Pasupooto o nakushimashita.',t:'ผมทำหนังสือเดินทางหายครับ'},
+{c:'สถานการณ์ฉุกเฉิน',j:'ここが痛いです。',r:'Koko ga itai desu.',t:'ผมเจ็บตรงนี้ครับ'},
+{c:'สถานที่ในทริป',j:'高千穂峡の駐車場はどこですか？',r:'Takachiho-kyo no chuushajou wa doko desu ka?',t:'ลานจอดรถช่องเขาทาคาชิโฮะอยู่ที่ไหนครับ'},
+{c:'สถานที่ในทริป',j:'ボートの受付は何時までですか？',r:'Booto no uketsuke wa nanji made desu ka?',t:'จุดลงทะเบียนเรือเปิดถึงกี่โมงครับ'},
+{c:'สถานที่ในทริป',j:'予約がなくても乗れますか？',r:'Yoyaku ga nakute mo noremasu ka?',t:'ถ้าไม่ได้จองล่วงหน้ายังลงเรือได้ไหมครับ'},
+{c:'สถานที่ในทริป',j:'遊歩道を歩いて滝を見られますか？',r:'Yuuhodou o aruite taki o miraremasu ka?',t:'สามารถเดินตามทางเดินเพื่อชม น้ำตกได้ไหมครับ'},
+{c:'สถานที่ในทริป',j:'フェリーの乗船券はここで買えますか？',r:'Ferii no jousenken wa koko de kaemasu ka?',t:'ซื้อตั๋วขึ้นเรือเฟอร์รี่ที่นี่ได้ไหมครับ'},
+{c:'สถานที่ในทริป',j:'出発の何分前に来ればいいですか？',r:'Shuppatsu no nanpun mae ni kureba ii desu ka?',t:'ควรมาก่อนเวลาออกเดินทางกี่นาทีครับ'},
+{c:'สถานที่ในทริป',j:'金鱗湖まで歩いて行けますか？',r:'Kinrin-ko made aruite ikemasu ka?',t:'เดินไปทะเลสาบคินรินได้ไหมครับ'},
+{c:'สถานที่ในทริป',j:'温泉に入るとき、タオルは必要ですか？',r:'Onsen ni hairu toki, taoru wa hitsuyou desu ka?',t:'เวลาแช่ออนเซ็นจำเป็นต้องใช้ผ้าเช็ดตัวไหมครับ'},
+{c:'สถานที่ในทริป',j:'写真を撮ってもいい場所はどこですか？',r:'Shashin o totte mo ii basho wa doko desu ka?',t:'บริเวณไหนที่สามารถถ่ายรูปได้ครับ'},
+{c:'สถานที่ในทริป',j:'イルカショーは何時からですか？',r:'Iruka shoo wa nanji kara desu ka?',t:'โชว์โลมาเริ่มกี่โมงครับ'}
+];
+
+const jpCategories = ["ทั้งหมด","พื้นฐาน","ซื้อของ","ร้านอาหาร","ถามทาง","เดินทาง","โรงแรม","สถานที่ในทริป","สนามบิน","สื่อสารและขอความช่วยเหลือ","ร้านสะดวกซื้อ","รถไฟและรถบัส","รถเช่าและขับรถ","สถานการณ์ฉุกเฉิน"];
+let jpActiveCategory = "ทั้งหมด";
+const jpGrid = document.getElementById("jpGrid");
+const jpFilters = document.getElementById("jpFilters");
+const jpSearch = document.getElementById("jpSearch");
+const jpCount = document.getElementById("jpCount");
+const jpEmpty = document.getElementById("jpEmpty");
+
+function renderJpFilters(){
+  jpFilters.innerHTML = jpCategories.map(cat =>
+    `<button type="button" class="jp-filter ${cat===jpActiveCategory?'active':''}" data-jpcat="${cat}">${cat}</button>`
+  ).join("");
+}
+function renderJpPhrases(){
+  const q = jpSearch.value.trim().toLowerCase();
+  let visible = 0;
+  jpGrid.innerHTML = jpPhrases.map((p,i) => {
+    const haystack = `${p.c} ${p.j} ${p.r} ${p.t}`.toLowerCase();
+    const show = (jpActiveCategory==="ทั้งหมด" || p.c===jpActiveCategory) && (!q || haystack.includes(q));
+    if(show) visible++;
+    return `<article class="jp-card" ${show?"":"hidden"}>
+      <div class="jp-card-top"><span class="jp-cat">${p.c}</span><span class="jp-num">#${String(i+1).padStart(2,"0")}</span></div>
+      <p class="jp-jp" lang="ja">${p.j}</p>
+      <div class="jp-romaji">Romaji: ${p.r}</div>
+      <div class="jp-thai">${p.t}</div>
+      <div class="jp-card-bottom"><button class="jp-copy" type="button" data-jpcopy="${i}">คัดลอกประโยค</button></div>
+    </article>`;
+  }).join("");
+  jpCount.textContent = `แสดง ${visible} จาก ${jpPhrases.length} ประโยค`;
+  jpEmpty.classList.toggle("show", visible===0);
+}
+renderJpFilters();
+renderJpPhrases();
+jpFilters.addEventListener("click", e=>{
+  const b=e.target.closest("[data-jpcat]");
+  if(!b)return;
+  jpActiveCategory=b.dataset.jpcat;
+  renderJpFilters();
+  renderJpPhrases();
+});
+jpSearch.addEventListener("input",renderJpPhrases);
+jpGrid.addEventListener("click",async e=>{
+  const b=e.target.closest("[data-jpcopy]");
+  if(!b)return;
+  const p=jpPhrases[Number(b.dataset.jpcopy)];
+  const value=`${p.j}\nRomaji: ${p.r}\n${p.t}`;
+  try{
+    await navigator.clipboard.writeText(value);
+    b.textContent="คัดลอกแล้ว ✓";
+  }catch(err){
+    const ta=document.createElement("textarea");
+    ta.value=value;ta.style.position="fixed";ta.style.opacity="0";
+    document.body.appendChild(ta);ta.select();
+    try{document.execCommand("copy");b.textContent="คัดลอกแล้ว ✓";}
+    catch(e){b.textContent="คัดลอกไม่สำเร็จ";}
+    ta.remove();
+  }
+  setTimeout(()=>{b.textContent="คัดลอกประโยค";},1600);
+});
+
 </script>
 </body></html>
