@@ -88,6 +88,17 @@
 .hotel-parking{display:block;margin-top:9px;padding-top:9px;border-top:1px solid var(--line);font-size:10px;color:#59675e;line-height:1.55}
 .hotel-parking b{color:var(--forest)}
 
+
+.rest-stops{margin:18px 0 6px;padding:16px 18px;background:#eef3ef;border:1px solid #d6e1d8;border-left:3px solid #718b77;border-radius:4px}
+.rest-stops h4{margin:0 0 5px;font:600 18px var(--serif);color:var(--forest)}
+.rest-intro{font-size:11px;color:#68766c;margin:0 0 10px;line-height:1.55}
+.rest-stop{padding:11px 0;border-top:1px solid #d8e2da;font-size:12px;color:#526158;line-height:1.6}
+.rest-stop:first-of-type{border-top:0}
+.rest-stop b{color:var(--ink);font-size:13px}
+.rest-kind{display:inline-block;margin:4px 0;color:#476b53;font-size:10px;font-weight:700}
+.rest-meta{font-size:10px;color:#6d786f;margin-top:3px}
+.rest-stop a{display:inline-block;margin-top:4px;color:#6b6749;text-decoration:none;border-bottom:1px dotted #a8a17b}
+
 </style>
 </head>
 <body>
@@ -290,7 +301,25 @@ const days=[
 ["06:30–07:30","Check-in / โหลดกระเป๋า","เผื่อเวลาตรวจความปลอดภัย"],
 ["08:55","Flight departure","เดินทางกลับประเทศไทย"]
 ],food:["อาหารเช้าที่สนามบิน หากมีเวลา"],places:[],maps:"Fukuoka Airport",mapStops:["SMART PLACE iNN Hakata-Gion, Fukuoka, Japan", "Fukuoka Airport, Fukuoka, Japan"]}
-];
+ ];
+
+const restStopsByDay={
+"01":[
+ {name:"Kinryu SA (ขาออก / 金立SA 下り)",kind:"ห้องน้ำ · อาหาร/ร้านค้า · เติมน้ำมัน",detail:"จุดพักบน Nagasaki Expressway ฝั่งมุ่งหน้า Nagasaki เหมาะแวะเข้าห้องน้ำ กินอาหารท้องถิ่น และเติมน้ำมันก่อนเดินทางต่อ มีร้านอาหาร/ฟู้ดคอร์ต ร้านค้า และปั๊มน้ำมันตามข้อมูล NEXCO",hours:"ร้านอาหาร/ร้านค้าและปั๊มน้ำมันให้ตรวจสอบเวลาเปิด–ปิดล่าสุด",map:"Kinryu Service Area outbound, Saga, Saga, Japan",source:"https://en.driveplaza.com/sapa/1311/1311011/2/"}
+],
+"02":[
+ {name:"Michi-no-Eki 251 Iimori Jagaro Road (道の駅251いいもりじゃがーロード)",kind:"ห้องน้ำ · พักรถ · ซื้อของ/ของกินท้องถิ่น",detail:"อยู่บนทางหลวงหมายเลข 251 ซึ่งเชื่อม Nagasaki กับคาบสมุทร Shimabara เหมาะแวะพักระหว่างทาง มีที่จอดรถและพื้นที่พัก; ร้านขายของเปิดประมาณ 08:00–17:00 และไม่มีข้อมูลยืนยันว่ามีปั๊มน้ำมันในสถานี",hours:"ร้านค้า 08:00–17:00 · ตรวจสอบวันหยุดก่อนเดินทาง",map:"Michi-no-Eki 251 Iimori Jagaro Road, Isahaya, Nagasaki, Japan",source:"https://isahaya-michinoeki251.jp/facility"}
+],
+"03":[
+ {name:"Michi-no-Eki Aso (道の駅 阿蘇)",kind:"ห้องน้ำ · อาหาร/ขนม · ซื้อของท้องถิ่น · พักรถ",detail:"จุดพักใกล้ Aso Station เหมาะแวะหลังขับจาก Kumamoto หรือก่อนเริ่มเที่ยว Aso มีห้องน้ำ 24 ชั่วโมงและร้านขายของ/อาหารท้องถิ่น แต่ไม่ใช่จุดเติมน้ำมันที่ยืนยันได้ ควรเติมในเมืองก่อนขึ้นเส้นทางภูเขา",hours:"ร้านค้า/ศูนย์ข้อมูล 09:00–18:00 · ห้องน้ำ 24 ชั่วโมง",map:"Michi-no-Eki Aso, Kurokawa, Aso, Kumamoto, Japan",source:"https://www.aso-denku.jp/facility/"}
+],
+"04":[
+ {name:"Michi-no-Eki Takachiho (道の駅 高千穂)",kind:"ห้องน้ำ · กินข้าว · ซื้อของฝาก · พักรถ",detail:"เหมาะแวะก่อนออกจาก Takachiho มุ่งหน้า Beppu มีร้านอาหารท้องถิ่นและที่จอดรถ วิวสะพาน Takachiho และช่องเขา; แนะนำกินมื้อกลางวันที่นี่หรือแวะเข้าห้องน้ำก่อนขับต่อ ไม่มีข้อมูลยืนยันว่ามีปั๊มน้ำมันในสถานี",hours:"ร้านค้า 08:30–17:00 · ร้านอาหารประมาณ 10:30–16:00 (อาจปิดก่อนเมื่ออาหารหมด)",map:"Michi-no-Eki Takachiho, Mitai, Takachiho, Miyazaki, Japan",source:"https://www.pref.miyazaki.lg.jp/dorohozen/kurashi/shakaikiban/mitiek-takatiho.html"}
+],
+"05":[
+ {name:"Beppuwan Service Area (ขาเข้า / 別府湾SA 上り)",kind:"ห้องน้ำ · กินข้าว · เติมน้ำมัน 24 ชั่วโมง · ร้านค้า",detail:"จุดพักบน Higashi Kyushu Expressway ฝั่งมุ่งหน้า Fukuoka เหมาะพักระหว่างขับกลับสนามบิน มี ENEOS เปิด 24 ชั่วโมง, food court 07:00–20:00 และร้านอาหารบางร้านเปิดช่วงกลางวัน แนะนำเติมน้ำมันที่นี่ได้ แต่เผื่อเวลาเดินทางและตรวจสอบเงื่อนไขคืนรถของบริษัทเช่า",hours:"ปั๊มน้ำมัน 24 ชั่วโมง · Food court 07:00–20:00 · ห้องน้ำ",map:"Beppuwan Service Area inbound, Beppu, Oita, Japan",source:"https://www.w-holdings.co.jp/sapa/26050/facility/"}
+]
+};
 
 const parkingByDay={
 "01":[
@@ -358,7 +387,7 @@ const attractionPhotos={
 const filters=document.getElementById('filters'),daysEl=document.getElementById('days');
 filters.innerHTML='<button class="daybtn active" data-day="all">All days</button>'+days.map(d=>`<button class="daybtn" data-day="${d.n}">Day ${d.n}</button>`).join('');
 function mapUrl(q){return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q)}
-function renderDays(){daysEl.innerHTML=days.map(d=>`<article class="day" data-card="${d.n}"><div class="dayvisual" style="background-image:url('${d.img}')"><div class="daylabel"><small>${d.date}</small><b>DAY ${d.n}</b></div></div><div class="daybody"><div class="daytop"><h3>${d.title}</h3><span class="weather">☼ ${d.temp}</span></div><p class="daydesc">${d.desc}</p><div class="timeline">${d.events.map(e=>{const places=e[3]||[Object.keys(attractionPhotos).find(k=>e[1].toLowerCase().includes(k.toLowerCase()))].filter(Boolean);return `<div class="event"><time>${e[0]}</time><div>${places.length?places.map(place=>`<button class="event-place" type="button" data-place="${place}">${place} <span aria-hidden="true">↗</span></button>`).join(' · '):`<strong>${e[1]}</strong>`}<em>${e[2]}</em></div></div>`}).join('')}</div>${parkingByDay[d.n]?`<section class="parking-notes"><h4>Parking guide · ที่จอดรถ</h4>${parkingByDay[d.n].map(p=>`<div class="parking-item"><b>${p[0]}</b><br>${p[1]} <a target="_blank" rel="noopener" href="${p[2]}">เปิดแผนที่ลานจอด ↗</a></div>`).join("")}<p class="parking-disclaimer">ข้อมูลจากเว็บไซต์ทางการ/แหล่งข้อมูลท่องเที่ยวที่ตรวจสอบได้ ณ วันที่จัดทำ โปรดดูป้ายหน้างานและยืนยันค่าจอดก่อนเข้าจอด</p></section>`:""}<div class="tags">${d.food.map(f=>`<span class="tag">Taste · ${f}</span>`).join('')}</div><div class="day-route"><div class="day-route-head"><b>Daily route map</b><span>แตะชื่อสถานที่เพื่อเปิด Google Maps</span></div><div class="route-stops">${d.mapStops.map((stop,i)=>`<a class="route-stop" target="_blank" rel="noopener" href="${mapUrl(stop)}"><small>STOP ${String(i+1).padStart(2,"0")}</small><b>${stop.split(",")[0]}</b></a>${i<d.mapStops.length-1?`<span class="route-arrow" aria-hidden="true">→</span>`:""}`).join("")}</div><p class="route-hint">แผนผังนี้แสดงลำดับการแวะโดยสังเขป ไม่ใช่แผนที่ตามสัดส่วนหรือการนำทางจริง · ตรวจสอบเส้นทางและเวลาเดินทางใน Google Maps อีกครั้ง</p></div></div></article>`).join('')}
+function renderDays(){daysEl.innerHTML=days.map(d=>`<article class="day" data-card="${d.n}"><div class="dayvisual" style="background-image:url('${d.img}')"><div class="daylabel"><small>${d.date}</small><b>DAY ${d.n}</b></div></div><div class="daybody"><div class="daytop"><h3>${d.title}</h3><span class="weather">☼ ${d.temp}</span></div><p class="daydesc">${d.desc}</p><div class="timeline">${d.events.map(e=>{const places=e[3]||[Object.keys(attractionPhotos).find(k=>e[1].toLowerCase().includes(k.toLowerCase()))].filter(Boolean);return `<div class="event"><time>${e[0]}</time><div>${places.length?places.map(place=>`<button class="event-place" type="button" data-place="${place}">${place} <span aria-hidden="true">↗</span></button>`).join(' · '):`<strong>${e[1]}</strong>`}<em>${e[2]}</em></div></div>`}).join('')}</div>${parkingByDay[d.n]?`<section class="parking-notes"><h4>Parking guide · ที่จอดรถ</h4>${parkingByDay[d.n].map(p=>`<div class="parking-item"><b>${p[0]}</b><br>${p[1]} <a target="_blank" rel="noopener" href="${p[2]}">เปิดแผนที่ลานจอด ↗</a></div>`).join("")}<p class="parking-disclaimer">ข้อมูลจากเว็บไซต์ทางการ/แหล่งข้อมูลท่องเที่ยวที่ตรวจสอบได้ ณ วันที่จัดทำ โปรดดูป้ายหน้างานและยืนยันค่าจอดก่อนเข้าจอด</p></section>`:""}${restStopsByDay[d.n]?`<section class="rest-stops"><h4>Rest stops · จุดพักรถระหว่างทาง</h4><p class="rest-intro">แยกจากสถานที่ท่องเที่ยว เน้นจุดแวะพัก กินข้าว เข้าห้องน้ำ และเติมน้ำมันในวันที่ขับรถไกล</p>${restStopsByDay[d.n].map(r=>`<div class="rest-stop"><b>${r.name}</b><br><span class="rest-kind">${r.kind}</span><div>${r.detail}</div><div class="rest-meta">${r.hours}</div><a target="_blank" rel="noopener" href="${mapUrl(r.map)}">เปิดตำแหน่งใน Google Maps ↗</a> · <a target="_blank" rel="noopener" href="${r.source}">ข้อมูลสถานที่ ↗</a></div>`).join("")}<p class="parking-disclaimer">หมายเหตุ: Michi-no-Eki ส่วนใหญ่มีห้องน้ำและที่จอดรถ แต่ไม่ได้มีปั๊มน้ำมันทุกแห่ง ควรเติมน้ำมันเมื่อระดับลดลงประมาณครึ่งถัง โดยเฉพาะก่อนเข้าเส้นทางภูเขา</p></section>`:""}<div class="tags">${d.food.map(f=>`<span class="tag">Taste · ${f}</span>`).join('')}</div><div class="day-route"><div class="day-route-head"><b>Daily route map</b><span>แตะชื่อสถานที่เพื่อเปิด Google Maps</span></div><div class="route-stops">${d.mapStops.map((stop,i)=>`<a class="route-stop" target="_blank" rel="noopener" href="${mapUrl(stop)}"><small>STOP ${String(i+1).padStart(2,"0")}</small><b>${stop.split(",")[0]}</b></a>${i<d.mapStops.length-1?`<span class="route-arrow" aria-hidden="true">→</span>`:""}`).join("")}</div><p class="route-hint">แผนผังนี้แสดงลำดับการแวะโดยสังเขป ไม่ใช่แผนที่ตามสัดส่วนหรือการนำทางจริง · ตรวจสอบเส้นทางและเวลาเดินทางใน Google Maps อีกครั้ง</p></div></div></article>`).join('')}
 filters.addEventListener('click',e=>{if(!e.target.matches('button'))return;filters.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b===e.target));const v=e.target.dataset.day;document.querySelectorAll('.day').forEach(c=>c.hidden=v!=='all'&&c.dataset.card!==v)});
 renderDays();
 const photoModal=document.getElementById('photoModal'),photoImage=document.getElementById('photoImage'),photoTitle=document.getElementById('photoTitle'),photoDescription=document.getElementById('photoDescription');
